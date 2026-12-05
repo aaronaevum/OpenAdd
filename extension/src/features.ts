@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — v0.5.0 page features (pure logic).
+// OpenAdd for Safari — v0.5.0 page features (pure logic).
 //
 // Everything in this file is pure (no DOM, no chrome.*) so it is
 // unit-testable in Node. The DOM wiring lives in
@@ -320,7 +320,7 @@ export function mergeMediaItems(previous: MediaItem[], fresh: MediaItem[]): Medi
  * One detected media resource in the native reportResources shape
  * (shared with the Swift host app): the native handler reads these
  * from the message and stores them under the shared key
- * openmonkey.resources.v1. detectedAt is a Unix timestamp in
+ * openadd.resources.v1. detectedAt is a Unix timestamp in
  * seconds; the native side normalises it to ISO-8601.
  */
 export interface NativeResource {

@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — Greasemonkey/Tampermonkey GM API factory.
+// OpenAdd for Safari — Greasemonkey/Tampermonkey GM API factory.
 //
 // The factory builds the GM_* (synchronous-style) and GM.* (Promise-style)
 // APIs for one script, enforcing that script's @grant list: an API whose
@@ -8,7 +8,7 @@
 // UNSUPPORTED below.
 
 export const UNSUPPORTED = ['GM_webRequest', 'GM_cookie'] as const;
-// NOTE: GM_webRequest and GM_cookie are not implemented in OpenMonkey 0.1.0.
+// NOTE: GM_webRequest and GM_cookie are not implemented in OpenAdd 0.1.0.
 // GM_webRequest would require Safari Web Extensions declarativeNetRequest /
 // webRequest support that is not available to this extension, and GM_cookie
 // would require the Safari `cookies` permission and a native host. Scripts
@@ -130,8 +130,8 @@ export function createGM(ctx: GMContext): GMApis {
     if (grants.has(grant) || grants.has('*')) return;
     if ((UNSUPPORTED as readonly string[]).includes(grant)) {
       throw new Error(
-        `${api} (${grant}) is not supported by OpenMonkey 0.1.0. ` +
-          `Supported GM APIs are listed in the OpenMonkey documentation.`,
+        `${api} (${grant}) is not supported by OpenAdd 0.1.0. ` +
+          `Supported GM APIs are listed in the OpenAdd documentation.`,
       );
     }
     throw gmError(api, grant);
@@ -151,7 +151,7 @@ export function createGM(ctx: GMContext): GMApis {
 
   // ---------------------------------------------------------------- GM_info
   const gmInfo: GMInfo = {
-    scriptHandler: 'OpenMonkey',
+    scriptHandler: 'OpenAdd',
     version: '0.1.0',
     script: {
       name: ctx.scriptName,

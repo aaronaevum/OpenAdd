@@ -201,7 +201,7 @@ public enum MetadataParser {
         """
         // ==UserScript==
         // @name         \(name)
-        // @namespace    com.openmonkey.safari
+        // @namespace    com.openadd.safari
         // @version      0.1
         // @description  Describe what this script does.
         // @author       You

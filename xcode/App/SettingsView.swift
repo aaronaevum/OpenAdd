@@ -29,7 +29,7 @@ import SwiftUI
 ///   is the measured size of scripts + temp + caches, never hardcoded.
 ///
 /// v0.5.1: the floating-pill clearance is reserved in the layout
-/// flow (root `VStack` in `OpenMonkeyApp`) — no page here adds its
+/// flow (root `VStack` in `OpenAddApp`) — no page here adds its
 /// own bottom padding for the pill (the old fixed 116pt is gone).
 /// Every string comes from the localization table.
 struct GeneralSettingsView: View {
@@ -379,7 +379,7 @@ struct AboutView: View {
                 OMGroupedCard {
                     VStack(alignment: .leading, spacing: 0) {
                         Link(lang.text(.linkGitHub),
-                             destination: URL(string: "https://github.com/aaronaevum/openmonkey-safari")!)
+                             destination: URL(string: "https://github.com/aaronaevum/OpenAdd")!)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 14)
                         Divider()

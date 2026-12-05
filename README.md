@@ -1,20 +1,20 @@
-# OpenMonkey for Safari
+# OpenAdd for Safari
 
-> **v0.5.3 Developer Preview — NOT on the App Store**
+> **v1.0.0 Developer Preview — NOT on the App Store**
 
 A free, open, Tampermonkey-compatible Safari userscript manager — with a real editor on iPhone and iPad, and one-tap install.
 
-> **v0.5.3 开发者预览版 — 尚未上架 App Store**
+> **v1.0.0 开发者预览版 — 尚未上架 App Store**
 >
 > 免费、开源、兼容 Tampermonkey 的 Safari 用户脚本管理器 —— 在 iPhone / iPad 上提供真正的编辑器，一键安装脚本。
 
 ---
 
-## What is OpenMonkey? / OpenMonkey 是什么？
+## What is OpenAdd? / OpenAdd 是什么？
 
-OpenMonkey for Safari is a free and open-source userscript manager for Safari on iOS and macOS. It lets you install, manage, edit, and run userscripts (`.user.js`) and user styles (`.user.css`) in Safari — including a real code editor on iPhone and iPad, where no other free manager offers one.
+OpenAdd for Safari is a free and open-source userscript manager for Safari on iOS and macOS. It lets you install, manage, edit, and run userscripts (`.user.js`) and user styles (`.user.css`) in Safari — including a real code editor on iPhone and iPad, where no other free manager offers one.
 
-OpenMonkey for Safari 是一款免费开源的 Safari 用户脚本管理器，支持 iOS 与 macOS。它可以在 Safari 中安装、管理、编辑和运行用户脚本（`.user.js`）与用户样式（`.user.css`），并在 iPhone / iPad 上提供真正的代码编辑器。
+OpenAdd for Safari 是一款免费开源的 Safari 用户脚本管理器，支持 iOS 与 macOS。它可以在 Safari 中安装、管理、编辑和运行用户脚本（`.user.js`）与用户样式（`.user.css`），并在 iPhone / iPad 上提供真正的代码编辑器。
 
 It is Tampermonkey-compatible: scripts written for Tampermonkey / Greasemonkey / Violentmonkey using the standard `GM_*` / `GM.*` APIs and `@grant` metadata should work, within the limits Safari imposes (see [docs/gm-support.md](docs/gm-support.md) and [docs/safari.md](docs/safari.md)).
 
@@ -23,8 +23,8 @@ It is Tampermonkey-compatible: scripts written for Tampermonkey / Greasemonkey /
 **License:** Mozilla Public License 2.0 (MPL-2.0) — see [LICENSE](LICENSE).
 **许可证：** Mozilla Public License 2.0（MPL-2.0），见 [LICENSE](LICENSE)。
 
-**Status:** v0.5.3 Developer Preview. This is early software. It is **not** on the App Store and has **not** been submitted for App Store review. v0.5.3 was verified on an iPhone 13 Pro Max simulator (full-screen window, dark mode, Home + My tabs); it has not yet been tested in real Safari on a device.
-**状态：** v0.5.3 开发者预览版，属于早期软件。**尚未上架 App Store，也尚未提交 App Store 审核。** v0.5.3 已在 iPhone 13 Pro Max 模拟器上验证通过（全屏窗口、深色模式、首页 + 我的标签栏）；尚未在真机 Safari 中实测。
+**Status:** v1.0.0 Developer Preview. This is early software. It is **not** on the App Store and has **not** been submitted for App Store review. v1.0.0 was verified on an iPhone 13 Pro Max simulator (full-screen window, dark mode, Home + My tabs); it has not yet been tested in real Safari on a device.
+**状态：** v1.0.0 开发者预览版，属于早期软件。**尚未上架 App Store，也尚未提交 App Store 审核。** v1.0.0 已在 iPhone 13 Pro Max 模拟器上验证通过（全屏窗口、深色模式、首页 + 我的标签栏）；尚未在真机 Safari 中实测。
 
 ---
 
@@ -56,17 +56,17 @@ It is Tampermonkey-compatible: scripts written for Tampermonkey / Greasemonkey /
 
 ## Install / 安装
 
-There is no App Store download yet. Until OpenMonkey is submitted and approved (which is not guaranteed — see [App Store review](#app-store-review--app-store-%E5%AE%A1%E6%A0%B8) below), install it by building it yourself.
+There is no App Store download yet. Until OpenAdd is submitted and approved (which is not guaranteed — see [App Store review](#app-store-review--app-store-%E5%AE%A1%E6%A0%B8) below), install it by building it yourself.
 
-目前没有 App Store 下载。在 OpenMonkey 提交并通过审核之前（审核通过并不保证，见下文 [App Store 审核](#app-store-review--app-store-审核)），请自行构建安装。
+目前没有 App Store 下载。在 OpenAdd 提交并通过审核之前（审核通过并不保证，见下文 [App Store 审核](#app-store-review--app-store-审核)），请自行构建安装。
 
 ### Option A — Self-build with Xcode (free Apple ID) / 方案 A：使用 Xcode 自行构建（免费 Apple ID）
 
 1. Clone this repository and install dependencies:
    克隆本仓库并安装依赖：
    ```sh
-   git clone https://github.com/aaronaevum/openmonkey-safari.git
-   cd openmonkey-safari
+   git clone https://github.com/aaronaevum/OpenAdd.git
+   cd OpenAdd
    npm install
    python3 scripts/generate-icons.py  # PNG icons are generated from icon.svg, not committed
    npm run build
@@ -74,17 +74,17 @@ There is no App Store download yet. Until OpenMonkey is submitted and approved (
 2. Open the hand-maintained Xcode project (macOS only):
    打开手工维护的 Xcode 工程（仅 macOS）：
    ```sh
-   open xcode/OpenMonkey.xcodeproj
+   open xcode/OpenAdd.xcodeproj
    ```
    Do NOT regenerate this project with Apple's `safari-web-extension-converter` — that would overwrite the SwiftUI host app.
    请勿用 Apple 的 `safari-web-extension-converter` 重新生成该工程——那会覆盖掉 SwiftUI 宿主 App。
 3. In Xcode, sign in with your (free) Apple ID, select your team, and run it on your device or simulator.
    在 Xcode 中使用（免费）Apple ID 登录，选择你的开发团队，在设备或模拟器上运行。
-4. Enable the extension in **Safari → Settings → Extensions** (macOS) or **Settings → Safari → Extensions** (iOS), and turn on OpenMonkey.
-   在 **Safari → 设置 → 扩展**（macOS）或 **设置 → Safari → 扩展**（iOS）中启用 OpenMonkey。
+4. Enable the extension in **Safari → Settings → Extensions** (macOS) or **Settings → Safari → Extensions** (iOS), and turn on OpenAdd.
+   在 **Safari → 设置 → 扩展**（macOS）或 **设置 → Safari → 扩展**（iOS）中启用 OpenAdd。
 
-**7-day certificate limit:** apps signed with a free Apple ID provisioning profile expire after 7 days. After expiry, rebuild and reinstall from Xcode. This is an Apple limitation for free accounts, not an OpenMonkey limitation.
-**7 天证书限制：** 使用免费 Apple ID 签名的应用会在 7 天后过期。过期后需从 Xcode 重新构建并安装。这是 Apple 对免费账号的限制，不是 OpenMonkey 的限制。
+**7-day certificate limit:** apps signed with a free Apple ID provisioning profile expire after 7 days. After expiry, rebuild and reinstall from Xcode. This is an Apple limitation for free accounts, not an OpenAdd limitation.
+**7 天证书限制：** 使用免费 Apple ID 签名的应用会在 7 天后过期。过期后需从 Xcode 重新构建并安装。这是 Apple 对免费账号的限制，不是 OpenAdd 的限制。
 
 ### Option B — Safari unsigned-extension developer load (WWDC26) / 方案 B：Safari 未签名扩展开发者加载（WWDC26）
 
@@ -102,15 +102,15 @@ Not yet submitted. There is no TestFlight link and no App Store link. When a sub
 
 1. **Enable the extension** in Safari → Settings → Extensions (macOS) or Settings → Safari → Extensions (iOS).
    **启用扩展**：在 Safari → 设置 → 扩展（macOS）或设置 → Safari → 扩展（iOS）中启用。
-2. **Install a script** — open any `.user.js` URL (for example a script page on Greasy Fork), or use the OpenMonkey popup / app to install from a file, from the clipboard, or by pasting code. Review the script source and requested permissions, then confirm.
-   **安装脚本** —— 打开任意 `.user.js` 链接（例如 Greasy Fork 上的脚本页），或使用 OpenMonkey 弹窗 / App 从文件、剪贴板或粘贴代码安装。安装前请查看脚本源码与请求的权限，然后确认。
-3. **Manage scripts** — open the OpenMonkey popup or app to enable / disable scripts, edit them in the built-in editor, check for updates, or export them.
-   **管理脚本** —— 打开 OpenMonkey 弹窗或 App，可启用 / 禁用脚本、在内置编辑器中编辑、检查更新或导出。
+2. **Install a script** — open any `.user.js` URL (for example a script page on Greasy Fork), or use the OpenAdd popup / app to install from a file, from the clipboard, or by pasting code. Review the script source and requested permissions, then confirm.
+   **安装脚本** —— 打开任意 `.user.js` 链接（例如 Greasy Fork 上的脚本页），或使用 OpenAdd 弹窗 / App 从文件、剪贴板或粘贴代码安装。安装前请查看脚本源码与请求的权限，然后确认。
+3. **Manage scripts** — open the OpenAdd popup or app to enable / disable scripts, edit them in the built-in editor, check for updates, or export them.
+   **管理脚本** —— 打开 OpenAdd 弹窗或 App，可启用 / 禁用脚本、在内置编辑器中编辑、检查更新或导出。
 4. **Per-site control** — scripts run only on the sites matched by their `@match` / `@include` rules, and can be toggled per site.
    **按站点控制** —— 脚本仅在 `@match` / `@include` 规则匹配的站点上运行，并可按站点开关。
 
-Example scripts to try first: [examples/hello-openmonkey.user.js](examples/hello-openmonkey.user.js) (a minimal userscript) and [examples/dark-reader-lite.user.css](examples/dark-reader-lite.user.css) (a minimal user style).
-可先试用示例：[examples/hello-openmonkey.user.js](examples/hello-openmonkey.user.js)（最小用户脚本）与 [examples/dark-reader-lite.user.css](examples/dark-reader-lite.user.css)（最小用户样式）。
+Example scripts to try first: [examples/hello-openadd.user.js](examples/hello-openadd.user.js) (a minimal userscript) and [examples/dark-reader-lite.user.css](examples/dark-reader-lite.user.css) (a minimal user style).
+可先试用示例：[examples/hello-openadd.user.js](examples/hello-openadd.user.js)（最小用户脚本）与 [examples/dark-reader-lite.user.css](examples/dark-reader-lite.user.css)（最小用户样式）。
 
 ---
 
@@ -128,12 +128,12 @@ Full matrix with notes and reasons: [docs/gm-support.md](docs/gm-support.md). �
 
 ## Privacy / 隐私
 
-- **No telemetry. No tracking. No analytics.** OpenMonkey collects no usage data and sends nothing to any server.
-  **无遥测、无追踪、无统计。** OpenMonkey 不收集任何使用数据，不向任何服务器发送数据。
+- **No telemetry. No tracking. No analytics.** OpenAdd collects no usage data and sends nothing to any server.
+  **无遥测、无追踪、无统计。** OpenAdd 不收集任何使用数据，不向任何服务器发送数据。
 - **Data not collected.** Your scripts, settings, and stored values stay on your device (in the app's local storage / App Group).
   **不收集数据。** 你的脚本、设置与存储值只保存在你的设备上（应用本地存储 / App Group）。
-- **Network requests come from your scripts, not from OpenMonkey.** A script's `GM_xmlhttpRequest` calls go only to hosts listed in its `@connect` metadata, and only after you approve the install. OpenMonkey itself makes no network requests.
-  **网络请求来自你的脚本，而非 OpenMonkey。** 脚本的 `GM_xmlhttpRequest` 仅发往其 `@connect` 元数据中列出的主机，且仅在你批准安装后。OpenMonkey 自身不发起任何网络请求。
+- **Network requests come from your scripts, not from OpenAdd.** A script's `GM_xmlhttpRequest` calls go only to hosts listed in its `@connect` metadata, and only after you approve the install. OpenAdd itself makes no network requests.
+  **网络请求来自你的脚本，而非 OpenAdd。** 脚本的 `GM_xmlhttpRequest` 仅发往其 `@connect` 元数据中列出的主机，且仅在你批准安装后。OpenAdd 自身不发起任何网络请求。
 - See [docs/security.md](docs/security.md) for the permissions model. 权限模型见 [docs/security.md](docs/security.md)。
 
 ---
@@ -144,7 +144,7 @@ Honest comparison with the existing Safari userscript managers, based on the pro
 
 以下为与现有 Safari 用户脚本管理器的诚实对比，基于本项目的研究。价格与功能以撰写时（2026 年 11 月）公开资料为准，可能发生变化。
 
-|  | **OpenMonkey for Safari** | **Stay** | **Userscripts** | **Tampermonkey (Safari)** |
+|  | **OpenAdd for Safari** | **Stay** | **Userscripts** | **Tampermonkey (Safari)** |
 |---|---|---|---|---|
 | Price / 价格 | Free / 免费 | Free + $4.99 lifetime Pro / 免费 + $4.99 终身 Pro | Free / 免费 | $2.99, proprietary / $2.99，专有软件 |
 | License / 许可证 | MPL-2.0 (open source) / 开源 | MPL-2.0 repo; commercial app / 代码库 MPL-2.0；商业应用 | GPL-3.0 / GPL-3.0 | Proprietary / 专有 |
@@ -153,8 +153,8 @@ Honest comparison with the existing Safari userscript managers, based on the pro
 | GM API coverage / GM API 覆盖 | P0 set (see matrix) / P0 集合（见矩阵） | Broad / 较广 | Basic / 基础 | Broad / 较广 |
 | Open source / 开源 | ✅ / 是 | ✅ (repo) / 是（代码库） | ✅ / 是 | ❌ / 否 |
 
-OpenMonkey's differentiator is the combination: free, open (MPL-2.0), Tampermonkey-compatible, and a real editor on iPhone/iPad — with no paid tier.
-OpenMonkey 的差异点在于组合：免费、开源（MPL-2.0）、兼容 Tampermonkey、且在 iPhone / iPad 上提供真实编辑器——没有任何付费档位。
+OpenAdd's differentiator is the combination: free, open (MPL-2.0), Tampermonkey-compatible, and a real editor on iPhone/iPad — with no paid tier.
+OpenAdd 的差异点在于组合：免费、开源（MPL-2.0）、兼容 Tampermonkey、且在 iPhone / iPad 上提供真实编辑器——没有任何付费档位。
 
 ---
 
@@ -164,8 +164,8 @@ OpenMonkey 的差异点在于组合：免费、开源（MPL-2.0）、兼容 Tamp
 
 **审核通过并不保证。** Safari 用户脚本管理器面临 App Store 审核指南 2.5.2 的限制，该条款限制下载、安装或执行代码的应用。Apple 曾批准过同类应用（Stay、Userscripts、Tampermonkey），但每次提交都会单独评审，被拒或被要求修改是真实存在的可能。
 
-Mitigations built into OpenMonkey:
-OpenMonkey 内置的缓解措施：
+Mitigations built into OpenAdd:
+OpenAdd 内置的缓解措施：
 
 - A real editor, so scripts are user-authored and user-visible, not hidden downloaded code.
   提供真实编辑器，使脚本由用户编写、用户可见，而非隐藏的下载代码。
@@ -185,7 +185,7 @@ These reduce the risk; they do not remove it. Do not treat this project as App S
 - [docs/safari.md](docs/safari.md) — Safari limits: no userScripts API, CSP, 7-day self-sign, iOS vs macOS, WWDC26 dev load / Safari 限制
 - [docs/gm-support.md](docs/gm-support.md) — full GM support matrix / 完整 GM 支持矩阵
 - [docs/security.md](docs/security.md) — permissions, grants, `@connect`, `@require` pinning, provenance / 权限与安全模型
-- [examples/hello-openmonkey.user.js](examples/hello-openmonkey.user.js) — example userscript / 示例用户脚本
+- [examples/hello-openadd.user.js](examples/hello-openadd.user.js) — example userscript / 示例用户脚本
 - [examples/dark-reader-lite.user.css](examples/dark-reader-lite.user.css) — example user style / 示例用户样式
 
 ---

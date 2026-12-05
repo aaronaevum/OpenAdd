@@ -1,6 +1,6 @@
-// OpenMonkey for Safari — shared extension settings (v0.5.0).
+// OpenAdd for Safari — shared extension settings (v0.5.0).
 //
-// Single source of truth for `openmonkey.settings.v1` in
+// Single source of truth for `openadd.settings.v1` in
 // chrome.storage.local. The pages/popup UIs (storage.ts), the
 // background (background/index.ts) and the content script all read
 // through normaliseSettings() here, so a stored value written by any
@@ -104,7 +104,7 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
   syncEnabled: false,
 };
 
-const SETTINGS_KEY = 'openmonkey.settings.v1';
+const SETTINGS_KEY = 'openadd.settings.v1';
 export { SETTINGS_KEY };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -183,33 +183,33 @@ export function normaliseSettings(raw: unknown): ExtensionSettings {
 
 /** Native key -> settings field, for the boolean native keys. */
 export const NATIVE_BOOL_KEYS: Readonly<Record<string, keyof ExtensionSettings>> = {
-  OpenMonkeyGlobalEnabled: 'globalEnabled',
-  OpenMonkeyDarkModeEnabled: 'darkModeEnabled',
-  OpenMonkeyAdFilterEnabled: 'adFilterEnabled',
-  OpenMonkeyTagModeEnabled: 'tagModeEnabled',
-  OpenMonkeySmartSearchEnabled: 'smartSearchEnabled',
-  OpenMonkeySniffEnabled: 'sniffEnabled',
-  OpenMonkeyResourceDetectionEnabled: 'resourceDetectionEnabled',
-  OpenMonkeyShowSniffButton: 'showSniffButton',
-  OpenMonkeyLongPressSniff: 'longPressSniff',
+  OpenAddGlobalEnabled: 'globalEnabled',
+  OpenAddDarkModeEnabled: 'darkModeEnabled',
+  OpenAddAdFilterEnabled: 'adFilterEnabled',
+  OpenAddTagModeEnabled: 'tagModeEnabled',
+  OpenAddSmartSearchEnabled: 'smartSearchEnabled',
+  OpenAddSniffEnabled: 'sniffEnabled',
+  OpenAddResourceDetectionEnabled: 'resourceDetectionEnabled',
+  OpenAddShowSniffButton: 'showSniffButton',
+  OpenAddLongPressSniff: 'longPressSniff',
 };
 
 /** Settings field -> native key, for pushing web-side changes to the
  * native side. String-valued keys (language, dark mode, trigger)
  * are included here; booleans come from NATIVE_BOOL_KEYS above. */
 export const SETTINGS_TO_NATIVE_KEY: Readonly<Partial<Record<keyof ExtensionSettings, string>>> = {
-  globalEnabled: 'OpenMonkeyGlobalEnabled',
-  language: 'OpenMonkeyLanguage',
-  darkMode: 'OpenMonkeyDarkMode',
-  darkModeEnabled: 'OpenMonkeyDarkModeEnabled',
-  adFilterEnabled: 'OpenMonkeyAdFilterEnabled',
-  tagModeEnabled: 'OpenMonkeyTagModeEnabled',
-  smartSearchEnabled: 'OpenMonkeySmartSearchEnabled',
-  smartSearchTrigger: 'OpenMonkeySmartSearchTrigger',
-  sniffEnabled: 'OpenMonkeySniffEnabled',
-  resourceDetectionEnabled: 'OpenMonkeyResourceDetectionEnabled',
-  showSniffButton: 'OpenMonkeyShowSniffButton',
-  longPressSniff: 'OpenMonkeyLongPressSniff',
+  globalEnabled: 'OpenAddGlobalEnabled',
+  language: 'OpenAddLanguage',
+  darkMode: 'OpenAddDarkMode',
+  darkModeEnabled: 'OpenAddDarkModeEnabled',
+  adFilterEnabled: 'OpenAddAdFilterEnabled',
+  tagModeEnabled: 'OpenAddTagModeEnabled',
+  smartSearchEnabled: 'OpenAddSmartSearchEnabled',
+  smartSearchTrigger: 'OpenAddSmartSearchTrigger',
+  sniffEnabled: 'OpenAddSniffEnabled',
+  resourceDetectionEnabled: 'OpenAddResourceDetectionEnabled',
+  showSniffButton: 'OpenAddShowSniffButton',
+  longPressSniff: 'OpenAddLongPressSniff',
 };
 
 /**
@@ -231,7 +231,7 @@ export function mergeNativeSettings(
     smartSearchEngines: [...local.smartSearchEngines],
     customAdRules: [...local.customAdRules],
   };
-  // Prefer the OpenMonkey* App Group key names; also accept the
+  // Prefer the OpenAdd* App Group key names; also accept the
   // camelCase names the native getSettings reply used in v0.4.0
   // (globalEnabled / language), so an older host app still syncs.
   const pick = (nativeKey: string, camelKey: string): unknown =>
@@ -242,15 +242,15 @@ export function mergeNativeSettings(
       (merged as unknown as Record<string, unknown>)[field] = pick(nativeKey, camelKey);
     }
   }
-  const language = pick('OpenMonkeyLanguage', 'language');
+  const language = pick('OpenAddLanguage', 'language');
   if (language === 'zh' || language === 'en' || language === 'system') {
     merged.language = language;
   }
-  const darkMode = pick('OpenMonkeyDarkMode', 'darkMode');
+  const darkMode = pick('OpenAddDarkMode', 'darkMode');
   if (darkMode === 'auto' || darkMode === 'light' || darkMode === 'dark') {
     merged.darkMode = darkMode;
   }
-  const trigger = pick('OpenMonkeySmartSearchTrigger', 'smartSearchTrigger');
+  const trigger = pick('OpenAddSmartSearchTrigger', 'smartSearchTrigger');
   if (trigger === 'prefix' || trigger === 'suffix') {
     merged.smartSearchTrigger = trigger;
   }

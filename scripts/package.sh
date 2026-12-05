@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# package.sh — package the built OpenMonkey Safari extension for distribution
+# package.sh — package the built OpenAdd Safari extension for distribution
 # using Apple's safari-web-extension-packager.
 #
 # Usage:

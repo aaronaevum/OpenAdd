@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — URL matching.
+// OpenAdd for Safari — URL matching.
 // Implements the MDN match-pattern specification
 // (https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Match_patterns)
 // for @match / @exclude-match, plus glob matching for @include / @exclude.

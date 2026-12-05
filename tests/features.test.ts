@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — v0.5.0 page-feature tests.
+// OpenAdd for Safari — v0.5.0 page-feature tests.
 //
 // Covers the pure logic in src/features.ts (ad filter, tag rules,
 // dark mode, smart search, media detection) and the shared settings
@@ -288,19 +288,19 @@ test('settings: normalise rejects bad values and bad engines', () => {
   assert.equal(settings.fileSort, 'timeAsc');
 });
 
-test('settings: native merge wins for the new OpenMonkey* keys', () => {
+test('settings: native merge wins for the new OpenAdd* keys', () => {
   const merged = mergeNativeSettings(DEFAULT_SETTINGS, {
     ok: true,
-    OpenMonkeyDarkMode: 'dark',
-    OpenMonkeyDarkModeEnabled: true,
-    OpenMonkeyAdFilterEnabled: true,
-    OpenMonkeyTagModeEnabled: true,
-    OpenMonkeySmartSearchEnabled: true,
-    OpenMonkeySmartSearchTrigger: 'suffix',
-    OpenMonkeySniffEnabled: true,
-    OpenMonkeyResourceDetectionEnabled: false,
-    OpenMonkeyShowSniffButton: false,
-    OpenMonkeyLongPressSniff: false,
+    OpenAddDarkMode: 'dark',
+    OpenAddDarkModeEnabled: true,
+    OpenAddAdFilterEnabled: true,
+    OpenAddTagModeEnabled: true,
+    OpenAddSmartSearchEnabled: true,
+    OpenAddSmartSearchTrigger: 'suffix',
+    OpenAddSniffEnabled: true,
+    OpenAddResourceDetectionEnabled: false,
+    OpenAddShowSniffButton: false,
+    OpenAddLongPressSniff: false,
   });
   assert.equal(merged.darkMode, 'dark');
   assert.equal(merged.darkModeEnabled, true);
@@ -326,8 +326,8 @@ test('settings: native merge still accepts the v0.4.0 camelCase reply', () => {
   assert.equal(merged.language, 'en');
   const bad = mergeNativeSettings(DEFAULT_SETTINGS, {
     ok: true,
-    OpenMonkeyDarkMode: 'purple',
-    OpenMonkeyAdFilterEnabled: 'yes',
+    OpenAddDarkMode: 'purple',
+    OpenAddAdFilterEnabled: 'yes',
   });
   assert.equal(bad.darkMode, 'auto');
   assert.equal(bad.adFilterEnabled, false);
@@ -381,7 +381,7 @@ test('resources: OM_REPORT_RESOURCES forwards natively and stores the dual shape
     assert.equal(native.resources[0].type, 'video');
     assert.equal(native.resources[0].pageURL, 'https://x.com/page');
     assert.equal(typeof native.resources[0].detectedAt, 'number');
-    const snapshot = stored['openmonkey.resources.v1'] as {
+    const snapshot = stored['openadd.resources.v1'] as {
       tabId: number;
       url: string;
       items: Array<Record<string, unknown>>;

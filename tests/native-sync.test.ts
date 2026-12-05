@@ -1,9 +1,9 @@
-// OpenMonkey for Safari — native settings sync tests (v0.4.0).
+// OpenAdd for Safari — native settings sync tests (v0.4.0).
 //
 // The shared contract (docs/ui-redesign.md §8): the native host app
-// owns OpenMonkeyGlobalEnabled / OpenMonkeyLanguage in the App Group;
+// owns OpenAddGlobalEnabled / OpenAddLanguage in the App Group;
 // the background merges its getSettings reply into
-// openmonkey.settings.v1 — native wins for globalEnabled and language
+// openadd.settings.v1 — native wins for globalEnabled and language
 // when present, updateCheckIntervalDays is never clobbered, and any
 // failure keeps the local values. Run via `npm test`.
 

@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — script registry.
+// OpenAdd for Safari — script registry.
 // In-memory + chrome.storage.local-backed storage of installed userscripts.
 // The storage adapter interface lets this run with no chrome APIs at all
 // (unit tests, non-extension hosts) by falling back to an in-memory Map.

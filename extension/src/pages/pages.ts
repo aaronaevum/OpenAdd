@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — management dashboard + script editor.
+// OpenAdd for Safari — management dashboard + script editor.
 //
 // Features:
 //   - Script library: card list with search, sort (name / last
@@ -177,7 +177,7 @@ function newScriptTemplate(): string {
   return [
     '// ==UserScript==',
     '// @name        New script',
-    '// @namespace   openmonkey',
+    '// @namespace   openadd',
     '// @version     1.0.0',
     '// @description A new userscript.',
     '// @author      You',
@@ -197,7 +197,7 @@ function newUserstyleTemplate(): string {
   return [
     '/* ==UserStyle==',
     '@name New userstyle',
-    '@namespace openmonkey',
+    '@namespace openadd',
     '@version 1.0.0',
     '@match *://example.com/*',
     '==/UserStyle== */',
@@ -1179,7 +1179,7 @@ async function importZipBytes(bytes: Uint8Array): Promise<number> {
 }
 
 function exportJson(): void {
-  downloadBlob(JSON.stringify(scripts, null, 2), 'openmonkey-scripts.json', 'application/json');
+  downloadBlob(JSON.stringify(scripts, null, 2), 'openadd-scripts.json', 'application/json');
 }
 
 function exportZip(): void {
@@ -1187,7 +1187,7 @@ function exportZip(): void {
     name: safeFilename(s.name, s.type === 'userstyle' ? '.user.css' : '.user.js'),
     data: s.code,
   }));
-  downloadBlob(createZip(files), 'openmonkey-scripts.zip', 'application/zip');
+  downloadBlob(createZip(files), 'openadd-scripts.zip', 'application/zip');
 }
 
 async function importFromClipboard(): Promise<void> {

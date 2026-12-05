@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# release-check.sh — pre-release sanity check for OpenMonkey for Safari.
+# release-check.sh — pre-release sanity check for OpenAdd for Safari.
 #
 # Runs:
 #   1. npm run build

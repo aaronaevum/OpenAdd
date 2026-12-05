@@ -5,54 +5,54 @@ import Foundation
 /// The app targets and the Safari Web Extension target all read and write
 /// userscripts through this group, so the identifier here must match:
 ///  - the App Groups capability in every target's entitlements file, and
-///  - the `group.com.openmonkey.safari` entry in
-///    `Extension/OpenMonkeyExtension.entitlements` and the app entitlements.
+///  - the `group.com.openadd.safari` entry in
+///    `Extension/OpenAddExtension.entitlements` and the app entitlements.
 /// If the group identifier changes, change it in all of those places.
 public enum AppGroup {
 
     /// The App Group identifier shared by the app and its Safari extension.
-    public static let identifier = "group.com.openmonkey.safari"
+    public static let identifier = "group.com.openadd.safari"
 
     /// The folder inside the shared container that holds installed scripts.
     public static let scriptsDirectoryName = "Scripts"
 
     /// Key for the global injection switch, shared by the app and the
     /// extension. `true` means scripts run; absent means `true`.
-    public static let globalEnabledKey = "OpenMonkeyGlobalEnabled"
+    public static let globalEnabledKey = "OpenAddGlobalEnabled"
 
     /// Key for the app language, shared by the app and the extension.
     /// Values are `"system"` (follow the device language), `"zh"` or
     /// `"en"`; absent means `"system"`.
-    public static let languageKey = "OpenMonkeyLanguage"
+    public static let languageKey = "OpenAddLanguage"
 
     /// v0.5.0 settings keys (shared contract with the web extension's
-    /// `openmonkey.settings.v1` store — same names without the
-    /// `OpenMonkey` prefix — and with the native settings bridge in
+    /// `openadd.settings.v1` store — same names without the
+    /// `OpenAdd` prefix — and with the native settings bridge in
     /// `SafariWebExtensionHandler`). Defaults are documented in
     /// `OMSharedSettings` (`Design.swift`).
-    public static let darkModeKey = "OpenMonkeyDarkMode"
-    public static let darkModeEnabledKey = "OpenMonkeyDarkModeEnabled"
-    public static let adFilterEnabledKey = "OpenMonkeyAdFilterEnabled"
-    public static let customAdRulesKey = "OpenMonkeyCustomAdRules"
-    public static let tagModeEnabledKey = "OpenMonkeyTagModeEnabled"
-    public static let smartSearchEnabledKey = "OpenMonkeySmartSearchEnabled"
-    public static let smartSearchTriggerKey = "OpenMonkeySmartSearchTrigger"
-    public static let smartSearchEnginesKey = "OpenMonkeySmartSearchEngines"
-    public static let sniffEnabledKey = "OpenMonkeySniffEnabled"
-    public static let showSniffButtonKey = "OpenMonkeyShowSniffButton"
-    public static let longPressSniffKey = "OpenMonkeyLongPressSniff"
-    public static let resourceDetectionEnabledKey = "OpenMonkeyResourceDetectionEnabled"
-    public static let darkEditorKey = "OpenMonkeyDarkEditor"
-    public static let fileSortKey = "OpenMonkeyFileSort"
-    public static let showPromptPopupsKey = "OpenMonkeyShowPromptPopups"
-    public static let syncEnabledKey = "OpenMonkeySyncEnabled"
-    public static let appLockEnabledKey = "OpenMonkeyAppLockEnabled"
+    public static let darkModeKey = "OpenAddDarkMode"
+    public static let darkModeEnabledKey = "OpenAddDarkModeEnabled"
+    public static let adFilterEnabledKey = "OpenAddAdFilterEnabled"
+    public static let customAdRulesKey = "OpenAddCustomAdRules"
+    public static let tagModeEnabledKey = "OpenAddTagModeEnabled"
+    public static let smartSearchEnabledKey = "OpenAddSmartSearchEnabled"
+    public static let smartSearchTriggerKey = "OpenAddSmartSearchTrigger"
+    public static let smartSearchEnginesKey = "OpenAddSmartSearchEngines"
+    public static let sniffEnabledKey = "OpenAddSniffEnabled"
+    public static let showSniffButtonKey = "OpenAddShowSniffButton"
+    public static let longPressSniffKey = "OpenAddLongPressSniff"
+    public static let resourceDetectionEnabledKey = "OpenAddResourceDetectionEnabled"
+    public static let darkEditorKey = "OpenAddDarkEditor"
+    public static let fileSortKey = "OpenAddFileSort"
+    public static let showPromptPopupsKey = "OpenAddShowPromptPopups"
+    public static let syncEnabledKey = "OpenAddSyncEnabled"
+    public static let appLockEnabledKey = "OpenAddAppLockEnabled"
 
     /// Key for the detected-media list the extension reports
-    /// (`openmonkey.resources.v1`, a JSON string of
+    /// (`openadd.resources.v1`, a JSON string of
     /// `OMDetectedResource` objects). The web side writes it through
     /// the native `reportResources` message; the host app only reads.
-    public static let resourcesKey = "openmonkey.resources.v1"
+    public static let resourcesKey = "openadd.resources.v1"
 
     /// The shared `UserDefaults` suite, falling back to `.standard`
     /// when the App Group suite is unavailable (for example, in an

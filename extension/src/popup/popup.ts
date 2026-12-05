@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — popup.
+// OpenAdd for Safari — popup.
 //
 // Addons-card design in iOS manners (see docs/ui-redesign.md):
 //   - Header: logo, current site, and a global injection switch.
@@ -25,7 +25,7 @@
 // so it is wrapped in a promise with a timeout instead of awaited.
 //
 // The global injection switch is a real setting
-// (openmonkey.settings.v1 in chrome.storage.local, see storage.ts).
+// (openadd.settings.v1 in chrome.storage.local, see storage.ts).
 // When it is off, the background returns no matching scripts, so
 // content scripts inject nothing; the popup still lists the matching
 // scripts from the registry so the library never looks empty, with a

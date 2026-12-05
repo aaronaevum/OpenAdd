@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — UI strings (i18n).
+// OpenAdd for Safari — UI strings (i18n).
 //
 // Every user-visible string in the popup and the dashboard lives here,
 // in English and in Chinese. Script names, descriptions, URLs, file
@@ -23,7 +23,7 @@ export type LanguageSetting = 'system' | 'zh' | 'en';
 /** English strings: the reference dictionary. Every key must also
  * exist in `zh` (enforced by the type and by tests/i18n.test.ts). */
 const en = {
-  appName: 'OpenMonkey for Safari',
+  appName: 'OpenAdd for Safari',
   scriptsTitle: 'Scripts',
   subtitle: 'Userscripts & userstyles for Safari',
   settingsTitle: 'Settings',
@@ -227,7 +227,7 @@ const en = {
 export type I18nKey = keyof typeof en;
 
 const zh: Record<I18nKey, string> = {
-  appName: 'OpenMonkey for Safari',
+  appName: 'OpenAdd for Safari',
   scriptsTitle: '脚本',
   subtitle: 'Safari 用户脚本与用户样式',
   settingsTitle: '设置',

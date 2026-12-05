@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — parser tests.
+// OpenAdd for Safari — parser tests.
 // Run via `npm test` (the build agent wires a TS runner, e.g. ts-node or
 // esbuild-register, for these TypeScript tests using node:test).
 // These tests import the TypeScript sources directly; they are not meant

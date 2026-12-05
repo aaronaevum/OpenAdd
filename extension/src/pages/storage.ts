@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — shared script storage.
+// OpenAdd for Safari — shared script storage.
 //
 // Single source of truth for how the popup and the dashboard persist
 // scripts. Preference order:
@@ -9,7 +9,7 @@
 // matcher, or the registry, so it can be used by every UI entry point.
 
 export type ScriptType = 'userscript' | 'userstyle';
-/** A script as stored by OpenMonkey (userscript or userstyle). */
+/** A script as stored by OpenAdd (userscript or userstyle). */
 export interface StoredScript {
   /** Stable id: "<name>@<namespace>" when known, else a generated id. */
   id: string;
@@ -75,7 +75,7 @@ export function i18n(key: string, fallback: string): string {
   return fallback;
 }
 
-const LOCAL_STORAGE_KEY = 'openmonkey.scripts.v1';
+const LOCAL_STORAGE_KEY = 'openadd.scripts.v1';
 const CHROME_STORAGE_KEY = 'scripts';
 
 /** Generate a short random id (used only when name/namespace are missing). */
@@ -288,11 +288,11 @@ import {
 export { DEFAULT_SETTINGS, normaliseSettings };
 
 const SETTINGS_STORAGE_KEY = SHARED_SETTINGS_KEY;
-const SETTINGS_LOCAL_KEY = 'openmonkey.settings.v1';
+const SETTINGS_LOCAL_KEY = 'openadd.settings.v1';
 
 /** Native host for settings sync (see the shared contract in
  * docs/ui-redesign.md §8 and src/background/index.ts). */
-export const NATIVE_HOST = 'com.openmonkey.native';
+export const NATIVE_HOST = 'com.openadd.native';
 
 /** Load settings, falling back to defaults when nothing is stored. */
 export async function getSettings(): Promise<ExtensionSettings> {
@@ -327,7 +327,7 @@ export async function saveSettings(settings: ExtensionSettings): Promise<void> {
 
 /**
  * Best-effort push of changed settings to the native host app, via
- * the background's OM_NATIVE passthrough (host com.openmonkey.native,
+ * the background's OM_NATIVE passthrough (host com.openadd.native,
  * message {type: 'setSettings', ...}). Only the keys present in
  * `values` are written on the native side, translated to the native
  * key names (see SETTINGS_TO_NATIVE_KEY in settings.ts). Failures
@@ -381,7 +381,7 @@ export function seedDemoScripts(): StoredScript[] {
       name: 'Demo: highlight links',
       version: '1.0.0',
       description: 'Demo script shown when the extension API is unavailable.',
-      author: 'OpenMonkey',
+      author: 'OpenAdd',
       homepage: '',
       updateURL: '',
       type: 'userscript',
@@ -400,7 +400,7 @@ export function seedDemoScripts(): StoredScript[] {
       name: 'Demo: dark reader (userstyle)',
       version: '1.0.0',
       description: 'Demo userstyle shown when the extension API is unavailable.',
-      author: 'OpenMonkey',
+      author: 'OpenAdd',
       homepage: '',
       updateURL: '',
       type: 'userstyle',
@@ -420,8 +420,8 @@ export function seedDemoScripts(): StoredScript[] {
 }
 
 // ---------------------------------------------------------------------------
-// Per-site tag rules (`openmonkey.tagRules.v1`) and the media list
-// (`openmonkey.resources.v1`).
+// Per-site tag rules (`openadd.tagRules.v1`) and the media list
+// (`openadd.resources.v1`).
 //
 // Tag rules map a host to the selectors the user tapped to hide on
 // that host. The media list is written by the content script's
@@ -435,8 +435,8 @@ import type { MediaItem } from '../features.js';
 
 export type { TagRules, MediaItem } from '../features.js';
 
-export const TAG_RULES_KEY = 'openmonkey.tagRules.v1';
-export const RESOURCES_KEY = 'openmonkey.resources.v1';
+export const TAG_RULES_KEY = 'openadd.tagRules.v1';
+export const RESOURCES_KEY = 'openadd.resources.v1';
 
 export interface ResourcesSnapshot {
   tabId: number;

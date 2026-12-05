@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — content-script loader logic.
+// OpenAdd for Safari — content-script loader logic.
 //
 // Pure helpers (matching, ordering, injection planning) plus the GM
 // postMessage bridge preamble and SPA history patching. Nothing in this
@@ -74,7 +74,7 @@ function safeJson(value: unknown): string {
  * (or `{ ok: false, error }`). GM_info is embedded synchronously because
  * scripts commonly read it at load time without awaiting anything.
  *
- * NOTE on unsafeWindow: the page world *is* the unsafe window. OpenMonkey
+ * NOTE on unsafeWindow: the page world *is* the unsafe window. OpenAdd
  * only exposes it when the script's metadata grants include
  * 'unsafeWindow' — see buildInjectionPlan().unsafeWindow — and in that
  * case `window.unsafeWindow` is simply aliased to `window` by the
@@ -91,7 +91,7 @@ export function buildGMInjectionPreamble(
   const token = script.id;
   const meta = script.metadata;
   const info = {
-    scriptHandler: 'OpenMonkey',
+    scriptHandler: 'OpenAdd',
     version: '0.1.0',
     script: {
       name: meta.name,

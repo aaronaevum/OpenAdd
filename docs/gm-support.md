@@ -1,6 +1,6 @@
 # GM Support Matrix
 
-Tampermonkey / Greasemonkey API compatibility for OpenMonkey for Safari, v0.1.0.
+Tampermonkey / Greasemonkey API compatibility for OpenAdd for Safari, v0.1.0.
 
 Both `GM_*` (e.g. `GM_setValue`) and `GM.*` (e.g. `GM.setValue`) styles are supported for every API listed as supported below. Scripts using `@grant none` run without any GM APIs, as in Tampermonkey.
 
@@ -12,7 +12,7 @@ These APIs are implemented in v0.1.0.
 
 | API | Notes |
 |---|---|
-| `GM_info` | Script metadata: `script` (name, namespace, version, description, matches, grants, run-at, etc.), `scriptHandler` (`"OpenMonkey"`), `version` (OpenMonkey version), `platform`. Read-only. |
+| `GM_info` | Script metadata: `script` (name, namespace, version, description, matches, grants, run-at, etc.), `scriptHandler` (`"OpenAdd"`), `version` (OpenAdd version), `platform`. Read-only. |
 | `GM_addStyle` | Injects a `<style>` element with the given CSS into the page. |
 | `GM_setValue` | Stores a value (string / number / boolean / object) in the script's namespaced storage. |
 | `GM_getValue` | Reads a stored value, returning the supplied default when absent. |
@@ -21,10 +21,10 @@ These APIs are implemented in v0.1.0.
 | `GM_xmlhttpRequest` | Cross-origin requests from the background context. **Only hosts listed in the script's `@connect` metadata are allowed** (plus the script's own `@match` hosts). See [security.md](security.md). Supports `method`, `url`, `headers`, `data`, `responseType`, `onload`, `onerror`, `ontimeout`, `timeout`. |
 | `GM_getResourceText` | Returns the text of a `@resource` declared in the script metadata. |
 | `GM_getResourceURL` | Returns a `blob:` / `data:` URL for a `@resource` declared in the script metadata. |
-| `GM_registerMenuCommand` | Registers a command shown in the OpenMonkey popup / action menu while the script is active on the current page. |
+| `GM_registerMenuCommand` | Registers a command shown in the OpenAdd popup / action menu while the script is active on the current page. |
 | `GM_setClipboard` | Writes text to the clipboard (requires a user gesture on some Safari versions). |
 | `GM_openInTab` | Opens a URL in a new Safari tab. `active` / `insert` options are honoured where Safari exposes them; background-tab behaviour may differ from desktop Tampermonkey. |
-| `GM_log` | Logs a message to the OpenMonkey log (visible in the app / popup), prefixed with the script name. |
+| `GM_log` | Logs a message to the OpenAdd log (visible in the app / popup), prefixed with the script name. |
 
 ## P1 — Planned
 
@@ -46,7 +46,7 @@ These APIs will not be implemented, because Safari's extension model provides no
 | `GM_webRequest` | Safari does not expose a `webRequest` (blocking or observational) API to extensions. There is no way for an extension to intercept, inspect, or modify network requests. |
 | `GM_cookie` | Safari does not expose a cookies API to extensions. There is no way for an extension to read, set, or delete cookies. |
 
-Scripts that depend on `GM_webRequest` or `GM_cookie` will fail in OpenMonkey. If a script declares either in `@grant`, installation still succeeds (with a warning in the review-before-install UI), but calls to those APIs will throw at runtime.
+Scripts that depend on `GM_webRequest` or `GM_cookie` will fail in OpenAdd. If a script declares either in `@grant`, installation still succeeds (with a warning in the review-before-install UI), but calls to those APIs will throw at runtime.
 
 ## Other Tampermonkey features
 

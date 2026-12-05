@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to OpenMonkey for Safari will be documented in this file.
+All notable changes to OpenAdd for Safari will be documented in this file. (The project was named OpenMonkey for Safari up to v0.5.3; it was renamed OpenAdd in 1.0.0 — see that entry. Earlier entries keep the name as it was at the time.)
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) once it reaches a stable release. During the Developer Preview (0.x), breaking changes may occur between preview releases.
 
@@ -9,6 +9,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 Nothing yet.
+
+## [1.0.0] — 2026-12-06 — OpenAdd
+
+### Changed
+
+- **Renamed OpenMonkey → OpenAdd, everywhere.** The Xcode project is now `OpenAdd.xcodeproj` with targets/products `OpenAdd`, `OpenAdd-macOS` and `OpenAddExtension` (`OpenAdd.app`, `OpenAddExtension.appex`); the scheme is `OpenAdd`; `OpenMonkeyApp.swift` is now `OpenAddApp.swift` and the entitlements files are renamed to match. Bundle IDs are now `com.openadd.safari.app` and `com.openadd.safari.app.extension`; the App Group is now `group.com.openadd.safari`. Internal key prefixes were renamed consistently on both the native and web sides (`OpenMonkey*` UserDefaults keys → `OpenAdd*`, `openmonkey.*` web-extension stores → `openadd.*`), so the shared native/web contract still matches. The web extension's manifest name/short name, locales, popup and dashboard branding now say OpenAdd; `package.json` is `openadd-safari` at version 1.0.0, and `MARKETING_VERSION` is 1.0.0 in all targets. The native IPA workflow now packages the IPA as **OpenAdd.ipa** (artifact name `OpenAdd`). Note: because the bundle ID and App Group changed, 1.0.0 installs as a new app — v0.5.3 data stored under the old bundle ID / App Group does not migrate automatically.
+- **New app icon, inspired by "Open Add".** A rounded square with a deep indigo-to-violet gradient (the Addons palette) and a large white rounded "+" (the Add) whose right arm has a V-shaped notch cut out of its end, so the arm opens like a door (the Open). `scripts/generate-icons.py` draws the new mark (extension icons, the single-size 1024 AppIcon light + dark variants, and the masters under `IconSource/`); `extension/icons/icon.svg` is the same design.
+- **UI suite confirmed against the Addons reference.** The host-app UI — built to the Addons screenshots in v0.5.0 (Home feature cards with colourful circular icons, green toggles, chevrons, "View help" capsules, the floating pill tab bar, the My page, and the General / Task / Sync / Clear Data settings pages) — was audited screen by screen for the rename: every remaining OpenMonkey branding string in UI text now says OpenAdd, and no layout changed. The v0.5.3 screen-fit mechanics (launch storyboard, full-screen window, safe-area-based pill tab bar) are untouched.
+- License unchanged: MPL-2.0, with all third-party attributions untouched.
 
 ## [0.5.3] — 2026-11-16 — Developer Preview
 

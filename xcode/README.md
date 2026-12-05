@@ -1,4 +1,4 @@
-# OpenMonkey for Safari — Xcode host app
+# OpenAdd for Safari — Xcode host app
 
 The SwiftUI host app and the native side of the Safari Web Extension.
 The in-page web extension itself lives in `../extension/`; this
@@ -9,14 +9,14 @@ in Safari Settings.
 
 | Path | What it is |
 | --- | --- |
-| `OpenMonkey.xcodeproj/` | Xcode project: `OpenMonkey`, `OpenMonkey-macOS`, `OpenMonkeyExtension` targets |
-| `App/OpenMonkeyApp.swift` | `@main` SwiftUI app — custom attached tab bar: Home, Scripts |
+| `OpenAdd.xcodeproj/` | Xcode project: `OpenAdd`, `OpenAdd-macOS`, `OpenAddExtension` targets |
+| `App/OpenAddApp.swift` | `@main` SwiftUI app — custom attached tab bar: Home, Scripts |
 | `App/LibraryView.swift` | Script library: search, enable/disable, delete, open in editor |
 | `App/EditorView.swift` | Monospace script editor with live metadata validation |
 | `App/SettingsView.swift` | Global enable, update checks, storage status, Safari enable steps, About |
 | `Extension/SafariWebExtensionHandler.swift` | Native messaging handler (`getScripts` / `saveScript` / `log`) |
-| `Extension/Info.plist` | Extension plist: Safari web-extension point, website access, version 0.5.3 |
-| `Extension/OpenMonkeyExtension.entitlements` | App Groups (`group.com.openmonkey.safari`) |
+| `Extension/Info.plist` | Extension plist: Safari web-extension point, website access, version 1.0.0 |
+| `Extension/OpenAddExtension.entitlements` | App Groups (`group.com.openadd.safari`) |
 | `Shared/AppGroup.swift` | App Group identifier and shared-container helpers |
 | `Shared/ScriptStore.swift` | Script file I/O, enabled state, security-scoped folder bookmarks |
 | `Shared/MetadataParser.swift` | JS-free Swift parser for the `// ==UserScript==` block |
@@ -28,13 +28,13 @@ All three targets share `Shared/`; the two app targets share `App/`.
 Requirements: a Mac with Xcode 15 or later, and an Apple ID
 (a free personal account is enough to start).
 
-1. Open `OpenMonkey.xcodeproj` in Xcode.
-2. Select the `OpenMonkey` scheme, pick a simulator or device, and press Run.
-   For macOS, switch to the `OpenMonkey-macOS` scheme and select My Mac.
+1. Open `OpenAdd.xcodeproj` in Xcode.
+2. Select the `OpenAdd` scheme, pick a simulator or device, and press Run.
+   For macOS, switch to the `OpenAdd-macOS` scheme and select My Mac.
 3. If Xcode reports signing errors, select each target, go to
    **Signing & Capabilities**, tick **Automatically manage signing**,
    and choose your team (your Apple ID). Add the **App Groups**
-   capability to every target and tick `group.com.openmonkey.safari`.
+   capability to every target and tick `group.com.openadd.safari`.
    The group identifier must match `Shared/AppGroup.swift` exactly.
 
 ## Signing with a free Apple ID
@@ -48,7 +48,7 @@ Requirements: a Mac with Xcode 15 or later, and an Apple ID
   and is required to distribute the app to other people (TestFlight
   or the App Store). This project is not on the App Store.
 - Every target (both apps and the extension) must be signed with the
-  same team, and the App Group `group.com.openmonkey.safari` must be
+  same team, and the App Group `group.com.openadd.safari` must be
   registered to that team, or the extension will not see the app's
   scripts. When the group is unavailable, `ScriptStore` falls back
   to the app's own `Documents/Scripts` directory and the Library
@@ -77,9 +77,9 @@ Requirements: a Mac with Xcode 15 or later, and an Apple ID
 
 After installing the app:
 
-- **iOS:** Settings → Safari → Extensions → turn on OpenMonkey,
+- **iOS:** Settings → Safari → Extensions → turn on OpenAdd,
   then choose the websites it may access (or "All Websites").
-- **macOS:** Safari → Settings → Extensions → tick OpenMonkey.
+- **macOS:** Safari → Settings → Extensions → tick OpenAdd.
 
 Scripts only run on pages matching their `@match` / `@include`
 rules, and only while the extension is enabled.
@@ -96,11 +96,11 @@ rules, and only while the extension is enabled.
   signed build.
 - **macOS extension target.** Only the iOS extension target exists
   so far. The macOS one is a follow-up: duplicate the iOS target,
-  change the SDK to macOS, and embed it in `OpenMonkey-macOS`.
+  change the SDK to macOS, and embed it in `OpenAdd-macOS`.
   The project file's header comment records this.
 - **App entitlements files.** Only the extension's entitlements
   file exists. The app targets need their own
-  `App/OpenMonkey.entitlements` with the same App Group before the
+  `App/OpenAdd.entitlements` with the same App Group before the
   shared container works under signing; until then the app uses its
   local fallback directory.
 - **App icon / asset catalogue.** No `Assets.xcassets` is referenced
@@ -114,8 +114,8 @@ rules, and only while the extension is enabled.
 
 ```sh
 # From the repository root, on a Mac with Xcode installed:
-xcodebuild -project xcode/OpenMonkey.xcodeproj \
-  -scheme OpenMonkey -destination 'platform=iOS Simulator,name=iPhone 16' \
+xcodebuild -project xcode/OpenAdd.xcodeproj \
+  -scheme OpenAdd -destination 'platform=iOS Simulator,name=iPhone 16' \
   build
 ```
 

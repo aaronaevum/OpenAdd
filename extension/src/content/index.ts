@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — content-script entry point.
+// OpenAdd for Safari — content-script entry point.
 //
 // Wires the loader to chrome.runtime messaging (all chrome.* access
 // guarded), injects matching scripts into the page world at their
@@ -148,7 +148,7 @@ export async function injectScript(script: StoredScript): Promise<void> {
     connect: script.metadata.connect,
     values,
     resources: {},
-    onLog: (msg) => console.log(`[OpenMonkey:${script.metadata.name}]`, msg),
+    onLog: (msg) => console.log(`[OpenAdd:${script.metadata.name}]`, msg),
     onOpenTab: (url) => {
       if (hasChromeRuntime()) {
         // Tabs are opened by the background side in the full extension;
@@ -159,7 +159,7 @@ export async function injectScript(script: StoredScript): Promise<void> {
       }
     },
     onMenuCommand: (cmd) => {
-      console.log(`[OpenMonkey] menu command registered: ${cmd.caption} (#${cmd.id})`);
+      console.log(`[OpenAdd] menu command registered: ${cmd.caption} (#${cmd.id})`);
     },
   };
   const { gmStar } = createGM(ctx);
@@ -240,7 +240,7 @@ async function runForCurrentUrl(): Promise<void> {
     try {
       await injectScript(script);
     } catch (err) {
-      console.error(`[OpenMonkey] failed to inject ${script.metadata.name}:`, err);
+      console.error(`[OpenAdd] failed to inject ${script.metadata.name}:`, err);
     }
   }
 }

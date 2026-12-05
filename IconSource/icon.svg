@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="OpenAdd">
+  <!-- OpenAdd mark, v1.0.0 ("Open Add"): a rounded square with a deep
+       indigo-to-violet gradient (the Addons palette) and a large white
+       rounded "+" (the Add). The right arm of the plus has a V-shaped
+       notch cut out of its end, so the arm opens like a door (the
+       Open) — the notch is a mask cut-out, the gradient shows through.
+       Original artwork; nothing was copied from any existing app. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2e2aa6"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <mask id="pluscut">
+      <g fill="#ffffff">
+        <rect x="53" y="29" width="22" height="70" rx="11"/>
+        <rect x="29" y="53" width="70" height="22" rx="11"/>
+      </g>
+      <polygon points="99,53 99,75 83,64" fill="#000000"/>
+    </mask>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect width="128" height="128" fill="#ffffff" mask="url(#pluscut)"/>
+</svg>

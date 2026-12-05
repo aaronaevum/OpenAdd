@@ -13,7 +13,7 @@ import AppKit
 /// unsaved changes.
 ///
 /// The dark theme follows the "Code Editor" toggle on the Home card
-/// (`OpenMonkeyDarkEditor`); turning it off gives a light editor.
+/// (`OpenAddDarkEditor`); turning it off gives a light editor.
 /// Live metadata validation and save / discard behaviour are
 /// unchanged from the previous editor: the `// ==UserScript==`
 /// header is checked as you type, and saving is only possible once

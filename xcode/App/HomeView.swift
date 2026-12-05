@@ -6,7 +6,7 @@ import AppKit
 #endif
 import UniformTypeIdentifiers
 
-/// Home: the reference Addons Home, with only the features OpenMonkey
+/// Home: the reference Addons Home, with only the features OpenAdd
 /// really has. Each card is a large rounded card (28pt radius) with a
 /// 44pt coloured circle icon, a bold title, ONE grey description line,
 /// and a green switch where the card controls a real setting; a grey
@@ -31,7 +31,7 @@ import UniformTypeIdentifiers
 /// `.minimumScaleFactor` so it never truncates mid-word at 375pt.
 /// v0.5.1: the floating-pill clearance is no longer a fixed 116pt
 /// bottom padding here — the pill strip is reserved in the layout
-/// flow (root `VStack` in `OpenMonkeyApp`), so this scroll view's
+/// flow (root `VStack` in `OpenAddApp`), so this scroll view's
 /// frame ends above the pill on every device, at any scroll
 /// position.
 struct HomeView: View {

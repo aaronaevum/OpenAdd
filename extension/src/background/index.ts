@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — background (service worker) entry point.
+// OpenAdd for Safari — background (service worker) entry point.
 //
 // Wires chrome.runtime messaging and a daily chrome.alarms update check.
 // Every chrome.* access is guarded by `typeof chrome !== 'undefined'` (and
@@ -40,7 +40,7 @@ export type OmMessage =
   | { type: 'OM_NATIVE'; payload: unknown };
 
 export const DAILY_UPDATE_ALARM = 'om-daily-update-check';
-export const NATIVE_HOST = 'com.openmonkey.native';
+export const NATIVE_HOST = 'com.openadd.native';
 
 export interface BackgroundDeps {
   registry: Registry;
@@ -68,7 +68,7 @@ function isOmMessage(value: unknown): value is OmMessage {
 
 /**
  * Extension settings as stored by the dashboard/popup
- * (`openmonkey.settings.v1` in chrome.storage.local; see
+ * (`openadd.settings.v1` in chrome.storage.local; see
  * src/pages/storage.ts and src/settings.ts, the single source of
  * truth for the shape, defaults and native mapping). The background
  * reads them to gate injection, size the update alarm, and apply
@@ -158,15 +158,15 @@ function writeSettings(settings: ExtensionSettings): Promise<void> {
 // ---------------------------------------------------------------------------
 // Native settings sync (shared contract with the Swift host app).
 //
-// App Group suite group.com.openmonkey.safari keys (see
+// App Group suite group.com.openadd.safari keys (see
 // src/settings.ts NATIVE_BOOL_KEYS / SETTINGS_TO_NATIVE_KEY):
-//   OpenMonkeyGlobalEnabled, OpenMonkeyLanguage,
-//   OpenMonkeyDarkMode, OpenMonkeyAdFilterEnabled,
-//   OpenMonkeyTagModeEnabled, OpenMonkeySmartSearchEnabled,
-//   OpenMonkeySmartSearchTrigger, OpenMonkeySniffEnabled,
-//   OpenMonkeyShowSniffButton, OpenMonkeyLongPressSniff
+//   OpenAddGlobalEnabled, OpenAddLanguage,
+//   OpenAddDarkMode, OpenAddAdFilterEnabled,
+//   OpenAddTagModeEnabled, OpenAddSmartSearchEnabled,
+//   OpenAddSmartSearchTrigger, OpenAddSniffEnabled,
+//   OpenAddShowSniffButton, OpenAddLongPressSniff
 // Native messages (via chrome.runtime.sendNativeMessage, host
-// 'com.openmonkey.native'):
+// 'com.openadd.native'):
 //   {"type": "getSettings"} -> {"ok": true, ...native keys...}
 //   {"type": "setSettings", <native keys>} -> {"ok": true}
 //
@@ -240,10 +240,10 @@ export async function syncNativeSettings(): Promise<ExtensionSettings> {
  *   1. Native: sendNativeMessage {type: 'reportResources',
  *      resources: [{url, title?, type, pageURL?, detectedAt?}]}
  *      to the host app, which stores them under the shared key
- *      openmonkey.resources.v1. detectedAt is a Unix timestamp
+ *      openadd.resources.v1. detectedAt is a Unix timestamp
  *      (seconds); the native side normalises it to ISO-8601.
  *   2. Storage fallback: the same snapshot is written to
- *      chrome.storage.local under openmonkey.resources.v1 (dual
+ *      chrome.storage.local under openadd.resources.v1 (dual
  *      shape — the legacy {tabId, url, items} list plus the native
  *      {resources} list) so the popup/dashboard can show it even
  *      when native messaging is unavailable. */
@@ -279,7 +279,7 @@ async function storeResources(
   const snapshot = { tabId, url, items, resources };
   try {
     const maybePromise = chrome.storage.local.set(
-      { 'openmonkey.resources.v1': snapshot },
+      { 'openadd.resources.v1': snapshot },
       () => undefined,
     ) as unknown;
     if (maybePromise && typeof (maybePromise as { then?: unknown }).then === 'function') {
@@ -452,7 +452,7 @@ export async function handleOmMessage(
     case 'OM_REPORT_RESOURCES': {
       // The content script's sniffer reports the media it found on
       // its page; the background stamps it with the sender's tab id
-      // and stores it under openmonkey.resources.v1 for the
+      // and stores it under openadd.resources.v1 for the
       // dashboard / host app to read.
       const items = Array.isArray(message.items) ? message.items : [];
       await storeResources(
@@ -542,7 +542,7 @@ export function initBackground(deps?: Partial<BackgroundDeps>): void {
       chrome.storage.onChanged.addListener(
         (changes: Record<string, { newValue?: unknown }>, areaName: string) => {
           if (areaName !== 'local') return;
-          if (changes['openmonkey.settings.v1'] || changes['openmonkey.tagRules.v1']) {
+          if (changes['openadd.settings.v1'] || changes['openadd.tagRules.v1']) {
             broadcastFeaturesChanged();
           }
         },

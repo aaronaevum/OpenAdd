@@ -74,7 +74,7 @@ import os.log
 ///   (`detectedAt` is a Unix timestamp in seconds; the handler
 ///   converts it to an ISO-8601 string for the JSON the app reads).
 ///   The handler stores the array as a JSON string under the App
-///   Group suite key `openmonkey.resources.v1`, replacing any previous
+///   Group suite key `openadd.resources.v1`, replacing any previous
 ///   report; the host app only reads that key. A malformed report
 ///   replies `ok: false` and leaves the stored value untouched.
 /// * `context.completeRequest(returningItems:completionHandler:)` is
@@ -89,7 +89,7 @@ import os.log
 /// extension, which re-filters the returned scripts.
 final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
 
-    private let log = Logger(subsystem: "com.openmonkey.safari.app",
+    private let log = Logger(subsystem: "com.openadd.safari.app",
                              category: "SafariWebExtensionHandler")
 
     func beginRequest(with context: NSExtensionContext) {
@@ -307,7 +307,7 @@ final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
     }
 
     /// Stores a detected-media report from the extension as a JSON
-    /// string under `openmonkey.resources.v1`, replacing the previous
+    /// string under `openadd.resources.v1`, replacing the previous
     /// report. Entries without a usable `url` string are dropped;
     /// `detectedAt` (a Unix timestamp in seconds) is converted to an
     /// ISO-8601 string, which is what `OMDetectedResource` decodes.

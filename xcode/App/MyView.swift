@@ -8,7 +8,7 @@ import AppKit
 /// 我的 tab (v0.5.0), built to reference shot 3: centred title 我的，
 /// section headers 基础设置 / 支持与帮助 / 关于， grouped dark cards,
 /// rows = coloured rounded-square icon + title + right chevron (+ grey
-/// value text). The rows are OpenMonkey's real settings and links:
+/// value text). The rows are OpenAdd's real settings and links:
 /// 基础设置 opens the General / Task / Sync / Cleanup sub-pages;
 /// 支持与帮助 opens the GitHub issues page in Safari (feedback),
 /// the repo in Safari so it can be starred (rate), and the iOS share
@@ -71,13 +71,13 @@ struct MyView: View {
                             icon: "message.fill",
                             iconColor: Color(red: 0xFF / 255.0, green: 0x9F / 255.0, blue: 0x0A / 255.0),
                             title: lang.text(.myFeedback),
-                            action: { openURL("https://github.com/aaronaevum/openmonkey-safari/issues") })
+                            action: { openURL("https://github.com/aaronaevum/OpenAdd/issues") })
                         Divider()
                         myActionRow(
                             icon: "star.fill",
                             iconColor: OMDesign.brand,
                             title: lang.text(.myRate),
-                            action: { openURL("https://github.com/aaronaevum/openmonkey-safari") })
+                            action: { openURL("https://github.com/aaronaevum/OpenAdd") })
                         Divider()
                         myActionRow(
                             icon: "square.and.arrow.up.fill",
@@ -137,7 +137,7 @@ struct MyView: View {
     /// The text shared with friends: the localized one-line pitch
     /// plus the repo link (a URL is user content, never translated).
     private func shareText() -> String {
-        lang.text(.shareMessage) + "https://github.com/aaronaevum/openmonkey-safari"
+        lang.text(.shareMessage) + "https://github.com/aaronaevum/OpenAdd"
     }
 
     private func openURL(_ urlString: String) {

@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — userscript update checker.
+// OpenAdd for Safari — userscript update checker.
 // Fetches a script's @updateURL .meta.js, parses it with the project
 // parser, and compares versions. Updates are never auto-applied here:
 // this module only reports availability. A script the user edited locally

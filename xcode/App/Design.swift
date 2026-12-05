@@ -86,7 +86,7 @@ enum OMDesign {
     /// far above the bottom edge of the safe area, so it never sits
     /// on the Home Indicator. This is a *visual* gap only — it is
     /// NOT a content clearance. The clearance is structural: the
-    /// pill is the bottom child of a `VStack` in `OpenMonkeyApp`,
+    /// pill is the bottom child of a `VStack` in `OpenAddApp`,
     /// so the tab content's frame ends above the pill on every
     /// device and no view adds its own bottom padding for it.
     /// (v0.5.0's fixed 116pt / 100pt clearance constants are gone:
@@ -410,10 +410,10 @@ enum OMTextKey: String {
     case openInSafari
 }
 
-/// The app language. Created once in `OpenMonkeyApp` and passed down
+/// The app language. Created once in `OpenAddApp` and passed down
 /// as an `@EnvironmentObject`, so changing the language in Settings
 /// re-renders every view immediately. The choice is persisted in the
-/// App Group suite key `OpenMonkeyLanguage` ("system" | "zh" | "en",
+/// App Group suite key `OpenAddLanguage` ("system" | "zh" | "en",
 /// default "system") so the Safari extension's native bridge can read
 /// the same value; when the suite is unavailable it falls back to
 /// `.standard`, so the app never crashes.
@@ -475,10 +475,10 @@ final class OMLanguageManager: ObservableObject {
 /// (`AppGroup.sharedDefaults`, `UserDefaults(suiteName:)` falling back
 /// to `.standard` when the suite is unavailable, so an unsigned build
 /// never crashes and toggles still work app-locally). Keys are the
-/// `OpenMonkey…` constants in `AppGroup` — the same names the native
+/// `OpenAdd…` constants in `AppGroup` — the same names the native
 /// settings bridge (`SafariWebExtensionHandler`) exposes to the web
-/// extension, whose `openmonkey.settings.v1` store carries the same
-/// keys without the `OpenMonkey` prefix (see the contract in
+/// extension, whose `openadd.settings.v1` store carries the same
+/// keys without the `OpenAdd` prefix (see the contract in
 /// `SafariWebExtensionHandler.swift`).
 ///
 /// Values left in standard defaults by a pre-v0.5.0 `@AppStorage`
@@ -805,7 +805,7 @@ final class OMSharedSettings: ObservableObject {
 
     // MARK: - iCloud key-value sync (settings only, never scripts)
 
-    private static let lastSyncDateKey = "OpenMonkeyLastSyncDate"
+    private static let lastSyncDateKey = "OpenAddLastSyncDate"
 
     private func pushToCloudIfEnabled() {
         guard syncEnabled else { return }
@@ -943,7 +943,7 @@ private enum OMTextTable {
         .appGroupBanner: ("Scripts are stored in this app only. Set up App Groups signing to share them with Safari.", "脚本仅保存在本 App 内。配置 App Groups 签名后可与 Safari 共享。"),
         .helpScriptsBody: ("Scripts are userscripts (.user.js) and userstyles (.user.css) that run in Safari. Turn the switch off to pause injection on every site; per-script switches live in the Scripts tab. Tap a script to see its details, edit it, or check for updates.", "脚本是指在 Safari 中运行的用户脚本（.user.js）和用户样式（.user.css）。关闭开关可在所有网站暂停注入；每个脚本的开关在「脚本」页。点按脚本可查看详情、编辑或检查更新。"),
         .helpEditorBody: ("Write a new script or edit an installed one. The editor checks the // ==UserScript== header as you type and only saves when it parses. The switch on this card turns the dark editor theme on and off.", "编写新脚本或编辑已安装的脚本。编辑器会在输入时检查 // ==UserScript== 头部，解析通过后才能保存。本卡片上的开关用于切换深色编辑器主题。"),
-        .helpInstallBody: ("Install a script from a .user.js URL, from a file on this device, or by pasting its source from the clipboard. Before installing, OpenMonkey shows the script's source and the permissions it asks for.", "通过 .user.js 链接、本设备上的文件或粘贴剪贴板中的源代码来安装脚本。安装前，OpenMonkey 会显示脚本源代码及其请求的权限。"),
+        .helpInstallBody: ("Install a script from a .user.js URL, from a file on this device, or by pasting its source from the clipboard. Before installing, OpenAdd shows the script's source and the permissions it asks for.", "通过 .user.js 链接、本设备上的文件或粘贴剪贴板中的源代码来安装脚本。安装前，OpenAdd 会显示脚本源代码及其请求的权限。"),
         .helpSettingsBody: ("Global injection, update checks, storage, how to enable the extension in Safari Settings, and links to the project and to Greasy Fork.", "全局注入、更新检查、存储、在 Safari 设置中启用扩展的方法，以及项目和 Greasy Fork 的链接。"),
         .done: ("Done", "完成"),
         .close: ("Close", "关闭"),
@@ -1050,20 +1050,20 @@ private enum OMTextTable {
         .appOnly: ("App only", "仅本 App"),
         .location: ("Location", "位置"),
         .installedScripts: ("Installed scripts", "已安装脚本"),
-        .appGroupUnavailable: ("The App Group container is not available. Scripts saved here will not appear in Safari until the project is signed with the App Groups capability (group.com.openmonkey.safari).", "App Group 容器不可用。在项目使用 App Groups 功能（group.com.openmonkey.safari）签名之前，此处保存的脚本不会出现在 Safari 中。"),
-        .enableStepsIntro: ("After installing the app, enable OpenMonkey in Safari:", "安装 App 后，在 Safari 中启用 OpenMonkey："),
+        .appGroupUnavailable: ("The App Group container is not available. Scripts saved here will not appear in Safari until the project is signed with the App Groups capability (group.com.openadd.safari).", "App Group 容器不可用。在项目使用 App Groups 功能（group.com.openadd.safari）签名之前，此处保存的脚本不会出现在 Safari 中。"),
+        .enableStepsIntro: ("After installing the app, enable OpenAdd in Safari:", "安装 App 后，在 Safari 中启用 OpenAdd："),
         .enableStep1: ("Open the Settings app, then Safari.", "打开「设置」App，然后进入 Safari。"),
         .enableStep2: ("Tap Extensions.", "点按「扩展」。"),
-        .enableStep3: ("Turn on OpenMonkey.", "打开 OpenMonkey。"),
+        .enableStep3: ("Turn on OpenAdd.", "打开 OpenAdd。"),
         .enableStep4: ("Choose the websites it may access, or “All Websites”.", "选择它可以访问的网站，或选择「所有网站」。"),
-        .enableMacOS: ("On macOS: Safari → Settings → Extensions, then tick OpenMonkey.", "在 macOS 上：Safari → 设置 → 扩展，然后勾选 OpenMonkey。"),
+        .enableMacOS: ("On macOS: Safari → Settings → Extensions, then tick OpenAdd.", "在 macOS 上：Safari → 设置 → 扩展，然后勾选 OpenAdd。"),
         .enableMatchNote: ("Scripts only run on pages whose URLs match their @match / @include rules, and only while the extension is enabled here.", "脚本仅在网址符合其 @match / @include 规则的页面上运行，且仅在扩展已启用的情况下运行。"),
-        .linkGitHub: ("OpenMonkey on GitHub", "GitHub 上的 OpenMonkey"),
+        .linkGitHub: ("OpenAdd on GitHub", "GitHub 上的 OpenAdd"),
         .linkGreasyFork: ("Greasy Fork — find userscripts", "Greasy Fork — 查找用户脚本"),
-        .linksFootnote: ("Scripts from Greasy Fork and other sources are installed by opening their .user.js file in Safari and choosing OpenMonkey, or by pasting the source into the Editor tab.", "来自 Greasy Fork 及其他来源的脚本，可在 Safari 中打开其 .user.js 文件并选择 OpenMonkey 来安装，或将源代码粘贴到编辑器中。"),
+        .linksFootnote: ("Scripts from Greasy Fork and other sources are installed by opening their .user.js file in Safari and choosing OpenAdd, or by pasting the source into the Editor tab.", "来自 Greasy Fork 及其他来源的脚本，可在 Safari 中打开其 .user.js 文件并选择 OpenAdd 来安装，或将源代码粘贴到编辑器中。"),
         .version: ("Version", "版本"),
-        .versionValue: ("0.5.3 (Developer Preview)", "0.5.3（开发者预览版）"),
-        .aboutText: ("OpenMonkey is a free, open-source userscript manager for Safari. It is not on the App Store; install it from source with Xcode.", "OpenMonkey 是一款免费开源的 Safari 用户脚本管理器，尚未上架 App Store；请使用 Xcode 从源码安装。"),
+        .versionValue: ("1.0.0 (Developer Preview)", "1.0.0（开发者预览版）"),
+        .aboutText: ("OpenAdd is a free, open-source userscript manager for Safari. It is not on the App Store; install it from source with Xcode.", "OpenAdd 是一款免费开源的 Safari 用户脚本管理器，尚未上架 App Store；请使用 Xcode 从源码安装。"),
         .licenseText: ("Licensed under the Mozilla Public License 2.0 (MPL-2.0).", "基于 Mozilla 公共许可证 2.0（MPL-2.0）授权。"),
         .language: ("Language", "语言"),
         .languageSystem: ("Follow System", "跟随系统"),
@@ -1160,12 +1160,12 @@ private enum OMTextTable {
         .resourcesTypeOther: ("Other", "其他"),
         .resourcesFrom: ("From", "来自"),
         .privacyTitle: ("Privacy Policy", "隐私协议"),
-        .privacyBody: ("OpenMonkey keeps all of your data on this device: your scripts, settings and custom rules never leave the device, except for settings sync when you turn it on — those settings are stored in your own iCloud account, and only you can read them. OpenMonkey has no account, no analytics, no tracking and no ads. Scripts run only on the pages you install them for, and only while the extension is enabled in Safari. If you choose to share a script file yourself, that file goes only where you send it.", "OpenMonkey 的所有数据都保存在本机：脚本、设置和自定义规则不会离开本设备；开启同步后，仅设置会保存在您自己的 iCloud 帐户中，只有您可以读取。OpenMonkey 没有帐户、没有统计、没有追踪、没有广告。脚本仅在您安装它的页面上运行，且仅在 Safari 中启用扩展时运行。如果您自行分享脚本文件，该文件只会发送到您指定的地方。"),
+        .privacyBody: ("OpenAdd keeps all of your data on this device: your scripts, settings and custom rules never leave the device, except for settings sync when you turn it on — those settings are stored in your own iCloud account, and only you can read them. OpenAdd has no account, no analytics, no tracking and no ads. Scripts run only on the pages you install them for, and only while the extension is enabled in Safari. If you choose to share a script file yourself, that file goes only where you send it.", "OpenAdd 的所有数据都保存在本机：脚本、设置和自定义规则不会离开本设备；开启同步后，仅设置会保存在您自己的 iCloud 帐户中，只有您可以读取。OpenAdd 没有帐户、没有统计、没有追踪、没有广告。脚本仅在您安装它的页面上运行，且仅在 Safari 中启用扩展时运行。如果您自行分享脚本文件，该文件只会发送到您指定的地方。"),
         .aboutTitle: ("About Us", "关于我们"),
-        .aboutBody: ("OpenMonkey is a free, open-source userscript manager for Safari. It is not on the App Store; install it from source with Xcode.", "OpenMonkey 是一款免费开源的 Safari 用户脚本管理器，尚未上架 App Store；请使用 Xcode 从源码安装。"),
-        .shareMessage: ("OpenMonkey for Safari — a free, open-source userscript manager: ", "OpenMonkey for Safari — 免费开源的用户脚本管理器："),
+        .aboutBody: ("OpenAdd is a free, open-source userscript manager for Safari. It is not on the App Store; install it from source with Xcode.", "OpenAdd 是一款免费开源的 Safari 用户脚本管理器，尚未上架 App Store；请使用 Xcode 从源码安装。"),
+        .shareMessage: ("OpenAdd for Safari — a free, open-source userscript manager: ", "OpenAdd for Safari — 免费开源的用户脚本管理器："),
         .lockTitle: ("Locked", "已锁定"),
-        .lockBody: ("Authenticate to open OpenMonkey.", "请验证以打开 OpenMonkey。"),
+        .lockBody: ("Authenticate to open OpenAdd.", "请验证以打开 OpenAdd。"),
         .lockButton: ("Unlock", "验证"),
         .lockFailed: ("Authentication failed. Please try again.", "验证失败，请重试。"),
         .openInSafari: ("Open in Safari", "在 Safari 中打开"),
@@ -1301,8 +1301,8 @@ func fileUpdatedDate(fileName: String, in directory: URL) -> Date? {
 /// One smart-search engine: a display name, a trigger word, and a
 /// search URL template where `{q}` is the URL-encoded query. Stored
 /// as JSON in the App Group suite key
-/// `OpenMonkeySmartSearchEngines`; the web side carries the same
-/// objects in `openmonkey.settings.v1` under `smartSearchEngines`.
+/// `OpenAddSmartSearchEngines`; the web side carries the same
+/// objects in `openadd.settings.v1` under `smartSearchEngines`.
 struct OMSearchEngine: Codable, Equatable, Identifiable {
     var id: String
     var name: String
@@ -1329,7 +1329,7 @@ struct OMSearchEngine: Codable, Equatable, Identifiable {
 /// The web side reports detections to the native host (message type
 /// `reportResources`, see `SafariWebExtensionHandler`), which stores
 /// the JSON array as a string under the App Group suite key
-/// `openmonkey.resources.v1` — the exact key the host app reads here.
+/// `openadd.resources.v1` — the exact key the host app reads here.
 /// The app never invents resources: when the key is absent or empty
 /// the Resources page shows an honest empty state.
 struct OMDetectedResource: Codable, Identifiable {
@@ -1377,7 +1377,7 @@ enum OMResourceStore {
 /// ID, or the device passcode (`.deviceOwnerAuthentication`, which
 /// falls back to the passcode automatically). Nothing is stored: the
 /// toggle itself is the only state, in the App Group suite key
-/// `OpenMonkeyAppLockEnabled`. Requires the
+/// `OpenAddAppLockEnabled`. Requires the
 /// `NSFaceIDUsageDescription` Info.plist key (set in the project as
 /// `INFOPLIST_KEY_NSFaceIDUsageDescription` on the app targets).
 final class OMAppLock: ObservableObject {
@@ -1400,8 +1400,8 @@ final class OMAppLock: ObservableObject {
         let context = LAContext()
         var error: NSError?
         let reason = AppGroup.localized(
-            en: "Unlock OpenMonkey.",
-            zh: "解锁 OpenMonkey。")
+            en: "Unlock OpenAdd.",
+            zh: "解锁 OpenAdd。")
         guard context.canEvaluatePolicy(
             .deviceOwnerAuthentication, error: &error) else {
             completion(false)
@@ -1528,7 +1528,7 @@ struct OMCircleBackButton: View {
 /// every pushed page (General / Task / Sync / Cleanup / Privacy /
 /// About / Ad Rules / Smart Search / Resources / Library). The
 /// floating-pill clearance needs no work from the caller: the pill
-/// is the bottom child of a `VStack` in `OpenMonkeyApp`, so every
+/// is the bottom child of a `VStack` in `OpenAddApp`, so every
 /// scroll view's frame ends above it (v0.5.1 — the old fixed 116pt
 /// bottom padding is gone and must not come back).
 struct OMSubPageModifier: ViewModifier {

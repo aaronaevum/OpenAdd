@@ -1,24 +1,24 @@
 # Safari Limits
 
-What Safari can and cannot do for a userscript manager — and how OpenMonkey works within those limits.
+What Safari can and cannot do for a userscript manager — and how OpenAdd works within those limits.
 
 ## No `userScripts` API
 
 Safari's Web Extensions implementation does **not** expose Chrome's `chrome.userScripts` API (the API that lets an extension register and execute user scripts dynamically at runtime).
 
-Consequences for OpenMonkey:
+Consequences for OpenAdd:
 
-- Scripts cannot be registered with the browser as first-class "user scripts". Instead, OpenMonkey injects scripts itself through its content scripts and the GM bridge (see [architecture.md](architecture.md)).
+- Scripts cannot be registered with the browser as first-class "user scripts". Instead, OpenAdd injects scripts itself through its content scripts and the GM bridge (see [architecture.md](architecture.md)).
 - Script registration, enable/disable, and per-site matching are implemented in the extension's own background logic, not delegated to the browser.
-- There is no browser-level isolation between registered scripts beyond what OpenMonkey's own injection model provides; the isolated-world bridge is what keeps page code away from privileged APIs.
+- There is no browser-level isolation between registered scripts beyond what OpenAdd's own injection model provides; the isolated-world bridge is what keeps page code away from privileged APIs.
 
 ## Content Security Policy (CSP) cannot be bypassed
 
 On desktop Chrome/Firefox, Tampermonkey can inject scripts in ways that bypass a page's Content Security Policy. **Safari cannot do this.**
 
-- A page's CSP applies to extension-injected content as well. If a page's CSP blocks inline scripts, `eval`, remote fetches, or particular sources, OpenMonkey's injection may be blocked or limited on that page.
+- A page's CSP applies to extension-injected content as well. If a page's CSP blocks inline scripts, `eval`, remote fetches, or particular sources, OpenAdd's injection may be blocked or limited on that page.
 - `GM_xmlhttpRequest` goes through the extension's background context, which is not subject to the page's CSP in the same way, so cross-origin requests listed in `@connect` still work — but DOM-level injection on a strict-CSP page may not.
-- Some scripts that work in desktop Tampermonkey will not work in OpenMonkey (or in any Safari userscript manager) for this reason. This is a platform limit, not an OpenMonkey bug. If a script fails only on a strict-CSP site, CSP is the first thing to check.
+- Some scripts that work in desktop Tampermonkey will not work in OpenAdd (or in any Safari userscript manager) for this reason. This is a platform limit, not an OpenAdd bug. If a script fails only on a strict-CSP site, CSP is the first thing to check.
 
 ## 7-day self-signing limit
 
@@ -26,7 +26,7 @@ Apps and extensions built in Xcode and signed with a **free Apple ID** provision
 
 - After expiry the app/extension stops launching until it is rebuilt and reinstalled from Xcode.
 - This affects the self-build install path only. A paid Apple Developer Program membership ($99/year) uses a one-year certificate instead.
-- OpenMonkey cannot work around this; it is an Apple code-signing rule.
+- OpenAdd cannot work around this; it is an Apple code-signing rule.
 
 Practical advice: keep the Xcode project around after your first build so rebuilding is a one-click re-run, and set a reminder before the 7-day expiry.
 
@@ -59,4 +59,4 @@ Both tools require Xcode command-line tools (`xcrun`) and therefore macOS. Neith
 - **No `webRequest` blocking API.** Safari does not expose the blocking `webRequest` API to extensions. This is why `GM_webRequest` is unsupported (see [gm-support.md](gm-support.md)).
 - **No cookies API for extensions.** Safari does not expose a cookies API to extensions. This is why `GM_cookie` is unsupported.
 - **Storage limits.** `chrome.storage.local` has a quota (historically 10 MB for extensions in Chromium-based browsers; Safari's exact quota is undocumented and may differ). Large script libraries should live in the App Group files, with only metadata in `chrome.storage.local` — see [architecture.md](architecture.md).
-- **App Store review.** Userscript managers face Guideline 2.5.2 (apps may not download, install, or execute code). See the README's App Store review section: approval is not guaranteed, and OpenMonkey mitigates the risk with a real editor, source-visible install, and default-deny grants.
+- **App Store review.** Userscript managers face Guideline 2.5.2 (apps may not download, install, or execute code). See the README's App Store review section: approval is not guaranteed, and OpenAdd mitigates the risk with a real editor, source-visible install, and default-deny grants.

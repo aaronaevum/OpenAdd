@@ -1,6 +1,6 @@
-# Contributing to OpenMonkey for Safari
+# Contributing to OpenAdd for Safari
 
-Thank you for considering a contribution. OpenMonkey is a free, open-source, Tampermonkey-compatible Safari userscript manager, licensed under the Mozilla Public License 2.0 (MPL-2.0).
+Thank you for considering a contribution. OpenAdd is a free, open-source, Tampermonkey-compatible Safari userscript manager, licensed under the Mozilla Public License 2.0 (MPL-2.0).
 
 ## Code of conduct
 
@@ -25,8 +25,8 @@ Prerequisites:
 Setup:
 
 ```sh
-git clone https://github.com/aaronaevum/openmonkey-safari.git
-cd openmonkey-safari
+git clone https://github.com/aaronaevum/OpenAdd.git
+cd OpenAdd
 npm install
 npm run build
 npm test
@@ -76,7 +76,7 @@ See `scripts/` for the packager wrapper. It requires `xcrun` (Xcode command-line
 
 ## Licensing of contributions (inbound = outbound)
 
-OpenMonkey is licensed under the **Mozilla Public License 2.0**. By contributing, you agree that your contributions are licensed under the same MPL-2.0 terms (inbound = outbound). There is no separate Contributor License Agreement and no Developer Certificate of Origin sign-off required.
+OpenAdd is licensed under the **Mozilla Public License 2.0**. By contributing, you agree that your contributions are licensed under the same MPL-2.0 terms (inbound = outbound). There is no separate Contributor License Agreement and no Developer Certificate of Origin sign-off required.
 
 ## No GPL code
 
@@ -84,7 +84,7 @@ OpenMonkey is licensed under the **Mozilla Public License 2.0**. By contributing
 
 - Do not copy code from quoid/userscripts (GPL-3.0) or any other GPL-licensed userscript manager.
 - Do not copy code from proprietary apps (e.g. Stay, Tampermonkey).
-- OpenMonkey is a clean-room implementation. If you have studied another manager's source, write your contribution from the specification (the GM API docs, the metadata format, Safari's extension APIs) — not from memory of their code.
+- OpenAdd is a clean-room implementation. If you have studied another manager's source, write your contribution from the specification (the GM API docs, the metadata format, Safari's extension APIs) — not from memory of their code.
 - Dependencies must be license-compatible with MPL-2.0. GPL-licensed dependencies are not acceptable. When in doubt, ask in the PR or an issue before adding a dependency.
 
 ## Reporting issues

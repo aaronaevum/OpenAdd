@@ -1,7 +1,7 @@
 {
   "action": {
     "default_popup": "popup.html",
-    "default_title": "OpenMonkey"
+    "default_title": "OpenAdd"
   },
   "background": {
     "persistent": false,
@@ -33,7 +33,8 @@
     "48": "icons/icon48.png"
   },
   "manifest_version": 3,
-  "name": "OpenMonkey for Safari",
+  "name": "OpenAdd for Safari",
+  "short_name": "OpenAdd",
   "optional_host_permissions": [
     "<all_urls>"
   ],
@@ -46,7 +47,7 @@
     "nativeMessaging",
     "alarms"
   ],
-  "version": "0.5.3",
+  "version": "1.0.0",
   "web_accessible_resources": [
     {
       "matches": [

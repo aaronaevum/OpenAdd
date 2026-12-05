@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — extension build script (esbuild, no Vite).
+// OpenAdd for Safari — extension build script (esbuild, no Vite).
 //
 // Usage:
 //   node extension/build.mjs          Build once.

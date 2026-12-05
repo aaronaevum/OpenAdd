@@ -1,13 +1,13 @@
 # Security Model
 
-OpenMonkey runs untrusted third-party code (userscripts) inside Safari. This document describes how it limits what that code can do.
+OpenAdd runs untrusted third-party code (userscripts) inside Safari. This document describes how it limits what that code can do.
 
 ## Principles
 
 1. **Default deny.** Nothing is granted unless the script declares it and the user approves the install.
 2. **Least privilege.** A script gets only the APIs and network hosts it declares.
 3. **User-visible provenance.** The user sees the script's source and permissions before installing, and can inspect them afterwards.
-4. **No telemetry.** OpenMonkey itself makes no network requests and collects no usage data, so there is no exfiltration channel built into the app.
+4. **No telemetry.** OpenAdd itself makes no network requests and collects no usage data, so there is no exfiltration channel built into the app.
 
 ## Default-deny grants
 
@@ -61,7 +61,7 @@ Updates to an installed script re-show the review UI when the new version change
 
 ## No telemetry
 
-OpenMonkey contains no telemetry, analytics, crash reporting, or tracking code. It makes no network requests of its own. The only network requests attributable to OpenMonkey are those a user's installed scripts make through `GM_xmlhttpRequest` to their declared `@connect` hosts.
+OpenAdd contains no telemetry, analytics, crash reporting, or tracking code. It makes no network requests of its own. The only network requests attributable to OpenAdd are those a user's installed scripts make through `GM_xmlhttpRequest` to their declared `@connect` hosts.
 
 ## Reporting vulnerabilities
 

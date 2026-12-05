@@ -30,10 +30,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PBXPROJ = ROOT / "xcode" / "OpenMonkey.xcodeproj" / "project.pbxproj"
+PBXPROJ = ROOT / "xcode" / "OpenAdd.xcodeproj" / "project.pbxproj"
 SCHEME = (
-    ROOT / "xcode" / "OpenMonkey.xcodeproj" / "xcshareddata" / "xcschemes"
-    / "OpenMonkey.xcscheme"
+    ROOT / "xcode" / "OpenAdd.xcodeproj" / "xcshareddata" / "xcschemes"
+    / "OpenAdd.xcscheme"
 )
 
 errors: list[str] = []
@@ -201,15 +201,15 @@ def main() -> int:
         if ref_id is None:
             error(f"{name} exists on disk but has no PBXFileReference")
             continue
-        for target in ("OpenMonkey", "OpenMonkey-macOS"):
+        for target in ("OpenAdd", "OpenAdd-macOS"):
             if ref_id not in compiled.get(target, set()):
                 error(f"{name} is not in {target}'s Sources phase")
     # The extension target needs Shared/ + its handler, not App/.
-    ext_files = compiled.get("OpenMonkeyExtension", set())
+    ext_files = compiled.get("OpenAddExtension", set())
     for name in ("AppGroup.swift", "ScriptStore.swift", "MetadataParser.swift",
                  "SafariWebExtensionHandler.swift"):
         if ref_by_name.get(name) not in ext_files:
-            error(f"{name} is not in OpenMonkeyExtension's Sources phase")
+            error(f"{name} is not in OpenAddExtension's Sources phase")
 
     # --- 6. Resources phases carry the assets and the web extension. ---
     resources_phases: dict[str, list[str]] = {}
@@ -236,11 +236,11 @@ def main() -> int:
     for phase_id, build_ids in resources_phases.items():
         target = phase_target.get(phase_id, phase_id)
         names = resource_names(phase_id)
-        if target in ("OpenMonkey", "OpenMonkey-macOS"):
+        if target in ("OpenAdd", "OpenAdd-macOS"):
             if "Assets.xcassets" not in names:
                 error(f"{target}'s Resources phase is missing Assets.xcassets")
-        if target == "OpenMonkeyExtension" and "dist" not in names:
-            error("OpenMonkeyExtension's Resources phase is missing the dist folder")
+        if target == "OpenAddExtension" and "dist" not in names:
+            error("OpenAddExtension's Resources phase is missing the dist folder")
 
     # --- 7. The shared scheme points at a real target. ---
     scheme_text = SCHEME.read_text()
@@ -252,8 +252,8 @@ def main() -> int:
         error("Scheme has no BlueprintIdentifier")
     elif blueprint.group(1) not in target_names:
         error(f"Scheme points at unknown target {blueprint.group(1)}")
-    elif target_names[blueprint.group(1)] != "OpenMonkey":
-        error("Scheme does not build OpenMonkey")
+    elif target_names[blueprint.group(1)] != "OpenAdd":
+        error("Scheme does not build OpenAdd")
 
     # --- 8. Asset catalogue contents resolve. ---
     catalog = ROOT / "xcode" / "App" / "Assets.xcassets"
@@ -274,9 +274,9 @@ def main() -> int:
     # vertically in the 926pt window, which is exactly what Aaron's
     # 19:11 real-device shot showed. Removing that frame re-breaks
     # every screen at once.
-    app_source = (ROOT / "xcode" / "App" / "OpenMonkeyApp.swift").read_text()
+    app_source = (ROOT / "xcode" / "App" / "OpenAddApp.swift").read_text()
     if ".frame(maxWidth: .infinity, maxHeight: .infinity)" not in app_source:
-        error("OpenMonkeyApp.swift lost the root fill frame (v0.5.2: the root VStack must force-fill the window)")
+        error("OpenAddApp.swift lost the root fill frame (v0.5.2: the root VStack must force-fill the window)")
 
     # --- 10. Launch screen (v0.5.3): the app must declare a launch
     # storyboard, or iOS does not give it a native full-screen window
@@ -285,7 +285,7 @@ def main() -> int:
     storyboard = ROOT / "xcode" / "App" / "LaunchScreen.storyboard"
     if not storyboard.exists():
         error("xcode/App/LaunchScreen.storyboard is missing (v0.5.3)")
-    pbxproj = (ROOT / "xcode" / "OpenMonkey.xcodeproj" / "project.pbxproj").read_text()
+    pbxproj = (ROOT / "xcode" / "OpenAdd.xcodeproj" / "project.pbxproj").read_text()
     if "LaunchScreen.storyboard" not in pbxproj:
         error("project.pbxproj does not reference LaunchScreen.storyboard (v0.5.3)")
     if "INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen" not in pbxproj:

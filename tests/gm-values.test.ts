@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — GM values persistence tests.
+// OpenAdd for Safari — GM values persistence tests.
 // GM_setValue / GM_getValue must survive a new registry instance sharing
 // the same storage (navigation / reload / extension restart), and must be
 // namespaced per script. The background message round-trip is covered too.

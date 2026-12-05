@@ -1,5 +1,7 @@
 # OpenMonkey UI redesign (v0.5.0 — rebuilt strictly to the Addons reference)
 
+> Rename note (2026-12-06): the project was renamed **OpenAdd** on 2026-12-06 (v1.0.0) — project, targets, bundle IDs, App Group and branding all changed from OpenMonkey to OpenAdd, and the app icon was redesigned around "Open Add". This file is the pre-rename iteration history and keeps the OpenMonkey name as written at the time.
+
 > Rebuild note (2026-11-20): the repository was deleted and recreated clean at v0.5.3. The converter-template IPA workflow (`build-ipa.yml`), the TestFlight placeholder (`testflight.yml`), `scripts/convert.sh`, and 34 unreferenced icon PNGs were removed; no code changed. This file is the iteration history of the redesign (v0.5.0–v0.5.3) as written at the time — earlier sections may mention files that no longer exist.
 
 Aaron rejected v0.4.0 angrily ("你真的气死我了") — it still did not

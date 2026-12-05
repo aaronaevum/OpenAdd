@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — v0.5.0 page features (content script).
+// OpenAdd for Safari — v0.5.0 page features (content script).
 //
 // DOM wiring for the features whose pure logic lives in
 // src/features.ts: ad filter, web dark mode, tap-to-hide (tag mode),
@@ -20,7 +20,7 @@
 //     URLs, but ONLY while resourceDetectionEnabled is true (the
 //     Home 资源管理 toggle). Reports go to the background, which
 //     forwards them to the host app via the native reportResources
-//     message and also stores them under openmonkey.resources.v1.
+//     message and also stores them under openadd.resources.v1.
 //     It cannot see media loaded through XHR/fetch blobs that
 //     never appear in the DOM, and it cannot merge/convert m3u8
 //     into mp4 — that needs a native downloader, not a content
@@ -50,13 +50,13 @@ import {
   type ExtensionSettings,
 } from '../settings.js';
 
-const AD_STYLE_ID = 'openmonkey-ad-filter';
-const DARK_STYLE_ID = 'openmonkey-dark-mode';
-const TAG_STYLE_ID = 'openmonkey-tag-rules';
-const TAG_BAR_ID = 'openmonkey-tag-bar';
-const SNIFF_BUTTON_ID = 'openmonkey-sniff-button';
-const SNIFF_PANEL_ID = 'openmonkey-sniff-panel';
-const TAG_RULES_KEY = 'openmonkey.tagRules.v1';
+const AD_STYLE_ID = 'openadd-ad-filter';
+const DARK_STYLE_ID = 'openadd-dark-mode';
+const TAG_STYLE_ID = 'openadd-tag-rules';
+const TAG_BAR_ID = 'openadd-tag-bar';
+const SNIFF_BUTTON_ID = 'openadd-sniff-button';
+const SNIFF_PANEL_ID = 'openadd-sniff-panel';
+const TAG_RULES_KEY = 'openadd.tagRules.v1';
 
 function hasChromeStorage(): boolean {
   return (
@@ -132,7 +132,7 @@ function ensureStyle(id: string, css: string): HTMLStyleElement | null {
   if (!style) {
     style = document.createElement('style');
     style.id = id;
-    style.setAttribute('data-openmonkey', '1');
+    style.setAttribute('data-openadd', '1');
     root.appendChild(style);
   }
   if (style.textContent !== css) style.textContent = css;
@@ -260,7 +260,7 @@ let tagModeCleanup: (() => void) | null = null;
 function buildTagBar(hintText: string, exitText: string, onExit: () => void): HTMLElement {
   const bar = document.createElement('div');
   bar.id = TAG_BAR_ID;
-  bar.setAttribute('data-openmonkey', '1');
+  bar.setAttribute('data-openadd', '1');
   bar.style.cssText =
     'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483647;' +
     'display:flex;align-items:center;gap:10px;max-width:92vw;' +
@@ -471,7 +471,7 @@ export async function enrichMediaSizes(items: MediaItem[]): Promise<MediaItem[]>
 
 /** Report a scan to the background, which stamps the tab id, forwards
  * it to the host app via the native reportResources message, and
- * stores it under openmonkey.resources.v1. Falls back to writing
+ * stores it under openadd.resources.v1. Falls back to writing
  * storage directly (tabId 0, dual shape: the legacy {items} list
  * plus the native {resources} list) when there is no background. */
 export function reportResources(items: MediaItem[]): void {
@@ -485,7 +485,7 @@ export function reportResources(items: MediaItem[]): void {
     }
   }
   storageSet({
-    'openmonkey.resources.v1': {
+    'openadd.resources.v1': {
       tabId: 0,
       url: window.location.href,
       items,
@@ -526,7 +526,7 @@ export function openSniffPanel(items: MediaItem[], strings: SniffUiStrings): voi
   closeSniffPanel();
   const panel = document.createElement('div');
   panel.id = SNIFF_PANEL_ID;
-  panel.setAttribute('data-openmonkey', '1');
+  panel.setAttribute('data-openadd', '1');
   panel.style.cssText =
     'position:fixed;right:12px;bottom:72px;z-index:2147483647;width:min(340px,92vw);' +
     'max-height:60vh;overflow:auto;background:rgba(28,28,30,0.97);color:#f5f5f7;' +
@@ -654,7 +654,7 @@ export function showSniffButton(
   const button = document.createElement('button');
   button.id = SNIFF_BUTTON_ID;
   button.type = 'button';
-  button.setAttribute('data-openmonkey', '1');
+  button.setAttribute('data-openadd', '1');
   button.setAttribute('aria-label', strings.sniffButtonLabel);
   button.textContent = '⬇';
   button.style.cssText =

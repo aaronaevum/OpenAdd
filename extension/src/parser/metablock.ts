@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — userscript metadata block parser.
+// OpenAdd for Safari — userscript metadata block parser.
 // Clean-room implementation. The Tampermonkey/Greasemonkey metadata-block
 // format is used here only as a compatibility specification: this parser
 // was written from the documented key list, not copied from any existing

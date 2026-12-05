@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — minimal ZIP utility (stored entries only).
+// OpenAdd for Safari — minimal ZIP utility (stored entries only).
 //
 // Clean-room implementation of the ZIP format's "stored" (method 0,
 // no compression) entries, written from the ZIP file-format

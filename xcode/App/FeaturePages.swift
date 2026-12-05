@@ -12,7 +12,7 @@ import AppKit
 /// so the extension sees the same values; all carry the reference
 /// sub-page chrome (centred title, circle back button). v0.5.1: the
 /// pill strip is reserved in the layout flow (root `VStack` in
-/// `OpenMonkeyApp`), so no page here adds its own bottom padding
+/// `OpenAddApp`), so no page here adds its own bottom padding
 /// for it.
 
 struct AdRulesView: View {

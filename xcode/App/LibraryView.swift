@@ -18,7 +18,7 @@ import SwiftUI
 /// centred title and the circle back button). The list order follows
 /// the 文件排序 setting from Task Settings (time ascending by
 /// default). v0.5.1: the pill strip is reserved in the layout flow
-/// (root `VStack` in `OpenMonkeyApp`), so this view adds no bottom
+/// (root `VStack` in `OpenAddApp`), so this view adds no bottom
 /// padding for it.
 struct LibraryView: View {
 

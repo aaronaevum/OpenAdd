@@ -1,23 +1,23 @@
 /* ==UserStyle==
 // @name         Dark Reader Lite
-// @namespace    https://openmonkey.example
+// @namespace    https://openadd.example
 // @version      1.0.0
-// @description  A minimal example user style for OpenMonkey for Safari: darkens example.com.
-// @author       OpenMonkey Contributors
+// @description  A minimal example user style for OpenAdd for Safari: darkens example.com.
+// @author       OpenAdd Contributors
 // @match        https://example.com/*
 // ==/UserStyle== */
 
 /*
  * Dark Reader Lite — example only.
  *
- * This is a minimal .user.css example shipped with OpenMonkey for Safari.
+ * This is a minimal .user.css example shipped with OpenAdd for Safari.
  * It is NOT a full dark-mode tool: it only darkens https://example.com.
  *
- * How .user.css handling works in OpenMonkey:
+ * How .user.css handling works in OpenAdd:
  * - A .user.css file is a stylesheet with a ==UserStyle== metadata block,
  *   just as a .user.js file has a ==UserScript== block.
  * - @match / @include rules decide which sites the style applies to.
- * - On a matching page, OpenMonkey injects the CSS (everything outside
+ * - On a matching page, OpenAdd injects the CSS (everything outside
  *   the metadata block) as a <style> element, using the same injection
  *   path as GM_addStyle. The style is removed when the style is disabled
  *   or uninstalled.

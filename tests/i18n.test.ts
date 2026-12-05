@@ -1,4 +1,4 @@
-// OpenMonkey for Safari — i18n tests (v0.4.0).
+// OpenAdd for Safari — i18n tests (v0.4.0).
 //
 // The English dictionary is the reference: every key must exist in
 // Chinese too, with no empty strings, and language resolution must
@@ -100,7 +100,7 @@ test('settings: old stored settings without a language migrate to "system"', asy
   };
   try {
     store.set(
-      'openmonkey.settings.v1',
+      'openadd.settings.v1',
       JSON.stringify({ globalEnabled: false, updateCheckIntervalDays: 7 }),
     );
     const migrated = await getSettings();
@@ -109,13 +109,13 @@ test('settings: old stored settings without a language migrate to "system"', asy
     assert.equal(migrated.updateCheckIntervalDays, 7);
 
     store.set(
-      'openmonkey.settings.v1',
+      'openadd.settings.v1',
       JSON.stringify({ globalEnabled: true, updateCheckIntervalDays: 1, language: 'zh' }),
     );
     assert.equal((await getSettings()).language, 'zh');
 
     store.set(
-      'openmonkey.settings.v1',
+      'openadd.settings.v1',
       JSON.stringify({ globalEnabled: true, updateCheckIntervalDays: 1, language: 'fr' }),
     );
     assert.equal((await getSettings()).language, 'system');

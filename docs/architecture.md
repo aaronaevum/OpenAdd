@@ -1,6 +1,6 @@
 # Architecture
 
-How OpenMonkey for Safari is put together: the extension, the native app, and how messages flow between them.
+How OpenAdd for Safari is put together: the extension, the native app, and how messages flow between them.
 
 ## Components
 
@@ -49,7 +49,7 @@ Text diagram of a privileged call (e.g. a script calling `GM_setValue` or `GM_xm
 ```
 page world (userscript)
   │  GM_setValue('visits', 3)
-  │  → window.postMessage({ type: 'openmonkey:gm-call', id, api, args })
+  │  → window.postMessage({ type: 'openadd:gm-call', id, api, args })
   ▼
 content script — isolated world (GM bridge)
   │  1. checks the script's @grant list — undeclared API? → throw
@@ -118,7 +118,7 @@ This split is the core security boundary: page code (including a malicious scrip
 ## Repository layout
 
 ```
-openmonkey-safari/
+OpenAdd/
 ├── extension/            # Safari Web Extension (Manifest V3): popup, background,
 │                         #   content scripts, GM bridge, editor UI
 ├── xcode/                # Hand-maintained Xcode project:

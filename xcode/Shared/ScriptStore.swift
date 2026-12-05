@@ -100,8 +100,8 @@ public final class ScriptStore: ObservableObject {
         set { defaults.set(Array(newValue), forKey: Self.enabledScriptsKey) }
     }
 
-    private static let enabledScriptsKey = "OpenMonkeyEnabledScripts"
-    private static let bookmarkKey = "OpenMonkeyScriptsFolderBookmark"
+    private static let enabledScriptsKey = "OpenAddEnabledScripts"
+    private static let bookmarkKey = "OpenAddScriptsFolderBookmark"
 
     public init(defaults: UserDefaults? = nil) {
         self.defaults = defaults
