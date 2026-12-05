@@ -1,4 +1,4 @@
-# OpenMonkey for Safari — CI build
+# OpenAdd for Safari — CI build
 name: build
 
 on:

@@ -55,8 +55,8 @@ jobs:
       - name: Build iOS app for simulator (unsigned)
         run: |
           xcodebuild \
-            -project xcode/OpenMonkey.xcodeproj \
-            -scheme OpenMonkey \
+            -project xcode/OpenAdd.xcodeproj \
+            -scheme OpenAdd \
             -configuration Debug \
             -sdk iphonesimulator \
             -derivedDataPath build/sim \
@@ -76,7 +76,7 @@ jobs:
           echo "Simulator UDID: $UDID"
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
-          APP="build/sim/Build/Products/Debug-iphonesimulator/OpenMonkey.app"
+          APP="build/sim/Build/Products/Debug-iphonesimulator/OpenAdd.app"
           if [ ! -d "$APP" ]; then
             echo "MISSING simulator app bundle: $APP"
             exit 1
@@ -87,7 +87,7 @@ jobs:
           # came out light).
           xcrun simctl ui "$UDID" appearance dark || true
           xcrun simctl install "$UDID" "$APP"
-          xcrun simctl launch "$UDID" com.openmonkey.safari.app
+          xcrun simctl launch "$UDID" com.openadd.safari.app
           sleep 10
           xcrun simctl io "$UDID" screenshot home-428x926-dark.png
           ls -la home-428x926-dark.png
